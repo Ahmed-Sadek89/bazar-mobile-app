@@ -1,25 +1,38 @@
-import '@/global.css';
+import { useFonts } from 'expo-font'
+import { Stack } from 'expo-router'
+import * as SplashScreen from 'expo-splash-screen'
+import { useEffect } from 'react'
+import "@/global.css";
 
-import { NAV_THEME } from '@/lib/theme';
-import { ThemeProvider } from 'expo-router/react-navigation';
-import { PortalHost } from '@rn-primitives/portal';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useColorScheme } from 'nativewind';
+SplashScreen.preventAutoHideAsync()
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
+const RootLayout = () => {
+    const [fontsLoaded, fontError] = useFonts({
+        'OpenSans-Regular': require('../assets/fonts/OpenSans-Regular.ttf'),
+        'OpenSans-Medium': require('../assets/fonts/OpenSans-Medium.ttf'),
+        'OpenSans-SemiBold': require('../assets/fonts/OpenSans-SemiBold.ttf'),
+        'OpenSans-Bold': require('../assets/fonts/OpenSans-Bold.ttf'),
+        'Roboto-Regular': require('../assets/fonts/Roboto-Regular.ttf'),
+        'Roboto-Medium': require('../assets/fonts/Roboto-Medium.ttf'),
+        'Roboto-SemiBold': require('../assets/fonts/Roboto-SemiBold.ttf'),
+        'Roboto-Bold': require('../assets/fonts/Roboto-Bold.ttf'),
+    })
 
-export default function RootLayout() {
-  const { colorScheme } = useColorScheme();
+    useEffect(() => {
+        if (fontsLoaded || fontError) {
+            SplashScreen.hideAsync()
+        }
+    }, [fontError, fontsLoaded])
 
-  return (
-    <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
-      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-      <Stack />
-      <PortalHost />
-    </ThemeProvider>
-  );
+    if (fontError) throw fontError
+    if (!fontsLoaded) return null
+
+    return (
+        <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name='(on-boarding)' />
+            <Stack.Screen name='(auth)' />
+        </Stack>
+    )
 }
+
+export default RootLayout

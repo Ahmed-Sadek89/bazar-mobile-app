@@ -29,9 +29,13 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash.png",
+          "image": "./assets/images/main-logo.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#54408C",
+          "dark": {
+            "image": "./assets/images/main-logo.png",
+            "backgroundColor": "#54408C"
+          }
         }
       ],
       "expo-status-bar"
