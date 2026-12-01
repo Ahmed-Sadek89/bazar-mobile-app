@@ -1,9 +1,9 @@
-import { View, Text, KeyboardTypeOptions } from 'react-native'
+import { View, KeyboardTypeOptions, TextInputProps } from 'react-native'
 import React from 'react'
 import { Input } from '../../input'
 import { Label } from '../../label'
 
-interface IBaseInput {
+interface IBaseInput extends Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoCapitalize' | 'autoComplete'> {
     label: string,
     id: string,
     placeholder: string,
@@ -14,6 +14,7 @@ const BaseInput = ({
     id,
     placeholder,
     keyboardType,
+    ...inputProps
 }: IBaseInput) => {
     return (
         <View className="gap-1.5">
@@ -22,6 +23,7 @@ const BaseInput = ({
                 id={id}
                 placeholder={placeholder}
                 keyboardType={keyboardType}
+                {...inputProps}
             />
         </View>
     )

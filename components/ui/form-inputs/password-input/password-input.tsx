@@ -1,12 +1,14 @@
 
 import { useState } from 'react';
-import { View, Pressable } from 'react-native';
+import { View, Pressable, TextInputProps } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { Label } from '../../label';
 import { Input } from '../../input';
 
-const PasswordInput = () => {
+type PasswordInputProps = Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoComplete'>;
+
+const PasswordInput = ({ ...inputProps }: PasswordInputProps) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
     return (
@@ -20,6 +22,7 @@ const PasswordInput = () => {
                     returnKeyType="send"
                     className="pr-12"
                     placeholder="Your password"
+                    {...inputProps}
                 />
 
                 <Pressable

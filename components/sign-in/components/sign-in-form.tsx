@@ -4,22 +4,60 @@ import PasswordInput from '@/components/ui/form-inputs/password-input/password-i
 import BaseInput from '@/components/ui/form-inputs/base-input'
 import { useRouter } from 'expo-router'
 import { Text as BazarText } from '@/components/ui/text'
+import { Controller, useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { SignInSchema, SignInValues } from '@/schema/signin'
+import ErrorText from '@/components/ui/form-inputs/error-text'
+
 
 const SigninForm = () => {
     const router = useRouter()
-    const onSubmit = () => {
-        console.log('submit')
+    const { control, handleSubmit, formState: { errors } } = useForm<SignInValues>({
+        resolver: zodResolver(SignInSchema),
+        defaultValues: { email: '', password: '' },
+    })
+
+    const onSubmit = (values: SignInValues) => {
+        console.log('submit', values)
     }
 
     return (
         <View className="gap-6">
-            <BaseInput
-                id='email'
-                keyboardType='email-address'
-                label='Email'
-                placeholder='Your email'
+            <Controller
+                control={control}
+                name="email"
+                render={({ field: { onBlur, onChange, value } }) => (
+                    <View className="gap-1.5">
+                        <BaseInput
+                            id="email"
+                            keyboardType="email-address"
+                            label="Email"
+                            placeholder="Your email"
+                            autoCapitalize="none"
+                            autoComplete="email"
+                            onBlur={onBlur}
+                            onChangeText={onChange}
+                            value={value}
+                        />
+                        {errors.email && <ErrorText error={errors.email.message} />}
+                    </View>
+                )}
             />
-            <PasswordInput />
+            <Controller
+                control={control}
+                name="password"
+                render={({ field: { onBlur, onChange, value } }) => (
+                    <View className="gap-1.5">
+                        <PasswordInput
+                            autoComplete="password"
+                            onBlur={onBlur}
+                            onChangeText={onChange}
+                            value={value}
+                        />
+                        {errors.password && <ErrorText error={errors.password.message} />}
+                    </View>
+                )}
+            />
             <Button
                 variant="link"
                 size="sm"
@@ -28,7 +66,7 @@ const SigninForm = () => {
             >
                 <Text>Forget Password?</Text>
             </Button>
-            <Button className="w-full rounded-full" size="lg" onPress={onSubmit}>
+            <Button className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>
                 <BazarText>Login </BazarText>
             </Button>
         </View>
