@@ -26,24 +26,27 @@ export default function VerifyFormWrapper({
   return (
     <BazarView
       additionalContentStyle={{
-        flex: 1, alignItems: "center", justifyContent: "center", rowGap: 20
+        height: "100%"
       }}
     >
-      <View className='w-full'>
+      <View className="w-full mt-10">
         <Pressable onPress={returnMethon}>
-          <ArrowLeft size={17} />
+          <ArrowLeft size={30} />
         </Pressable>
       </View>
-      <View className='items-center justify-center'>
-        <Text className="heading-h3 mb-2 text-gray-900">{title}</Text>
-        <Text className="text-gray-500 body-16-Regular text-center">
-          {description}
-        </Text>
-        <Text className="text-gray-900 body-16-Regular text-center">
-          {valueTarget}
-        </Text>
+      <View className='w-full flex-1 justify-center items-center'>
+
+        <View className='items-center justify-center'>
+          <Text className="heading-h3 mb-2 text-gray-900">{title}</Text>
+          <Text className="text-gray-500 body-16-Regular text-center">
+            {description}
+          </Text>
+          <Text className="text-gray-900 body-16-Regular text-center">
+            {valueTarget}
+          </Text>
+        </View>
+        <OTPForm otpResend={otpResend} onSubmit={onSubmit} />
       </View>
-      <OTPForm otpResend={otpResend} onSubmit={onSubmit} />
     </BazarView>
   );
 }
