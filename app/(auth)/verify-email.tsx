@@ -5,7 +5,7 @@ import BazarView from '@/components/layout/BazarView'
 const VerifyEmail = () => {
     return (
         <BazarView>
-            <Text>VerifyEmail</Text>
+            <Text>VerifyEmaisssl</Text>
         </BazarView>
     )
 }
