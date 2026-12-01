@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { LayoutChangeEvent, View } from "react-native";
+import { LayoutChangeEvent, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface IBazarView {
@@ -18,16 +18,18 @@ const BazarView = ({
     const insets = useSafeAreaInsets();
 
     return (
-        <View
-            style={{
+        <ScrollView
+            contentContainerStyle={{
                 paddingTop: insets.top + extraTopPadding,
                 paddingBottom: insets.bottom,
             }}
             className={cn('px-6 flex-1 bg-white', className)}
             onLayout={onLayout}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
         >
             {children}
-        </View>
+        </ScrollView>
     );
 };
 
