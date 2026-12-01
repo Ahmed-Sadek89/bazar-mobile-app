@@ -65,7 +65,7 @@ const SigninForm = () => {
                 className="justify-start"
                 onPress={() => router.push('/forget-password')}
             >
-                <Text>Forget Password?</Text>
+                <BazarText>Forget Password?</BazarText>
             </Button>
             <Button className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>
                 <BazarText>Login </BazarText>
