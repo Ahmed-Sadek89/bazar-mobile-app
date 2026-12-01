@@ -1,21 +1,27 @@
 import { Pressable, Text, View } from 'react-native';
 import BazarView from '../layout/BazarView';
 import OTPForm from '../ui/shared/otp-form';
-import { OTPFormValues } from '@/schema/otp';
-import { useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
 
-export default function OtpScreen() {
-  const router = useRouter()
-  const otpResend = () => {
-    console.log("email otp resend");
-  };
+interface IVerifyFormWrapper {
+  title: string,
+  description: string,
+  valueTarget: string,
+  returnMethon: () => void
+  otpResend: () => void
+  onSubmit: ({ otp }: {
+    otp: string;
+  }) => Promise<void>
+}
 
-  const onSubmit = async ({ otp }: OTPFormValues) => {
-    // call your verify API here
-    console.log("email varification otp = ", otp);
-    router.push("/(auth)/phone")
-  };
+export default function VerifyFormWrapper({
+  title,
+  description,
+  valueTarget,
+  returnMethon,
+  otpResend,
+  onSubmit
+}: IVerifyFormWrapper) {
 
   return (
     <BazarView
@@ -24,17 +30,17 @@ export default function OtpScreen() {
       }}
     >
       <View className='w-full'>
-        <Pressable onPress={() => router.push("/(auth)/signup")}>
+        <Pressable onPress={returnMethon}>
           <ArrowLeft size={17} />
         </Pressable>
       </View>
       <View className='items-center justify-center'>
-        <Text className="heading-h3 mb-2 text-gray-900">Verification Email</Text>
+        <Text className="heading-h3 mb-2 text-gray-900">{title}</Text>
         <Text className="text-gray-500 body-16-Regular text-center">
-          Please enter the code we just sent to email
+          {description}
         </Text>
         <Text className="text-gray-900 body-16-Regular text-center">
-          Johndoe@gmail.com
+          {valueTarget}
         </Text>
       </View>
       <OTPForm otpResend={otpResend} onSubmit={onSubmit} />
