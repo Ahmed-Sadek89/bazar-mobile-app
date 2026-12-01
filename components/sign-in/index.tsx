@@ -1,4 +1,3 @@
-import { SocialConnections } from '@/components/sign-in/components/social-connections';
 import { Separator } from '@/components/ui/separator';
 import { Text } from '@/components/ui/text';
 import { Pressable, View } from 'react-native';
@@ -6,6 +5,7 @@ import BazarView from '../layout/BazarView';
 import AuthTextContent from '../ui/shared/auth-text-content';
 import { router } from 'expo-router';
 import SigninForm from './components/sign-in-form';
+import { SocialConnections } from '../ui/shared/social-connections';
 
 const SignInWrapper = () => {
 

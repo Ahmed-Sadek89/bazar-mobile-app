@@ -1,10 +1,8 @@
-import { Text, View } from 'react-native'
+import SignUpWrapper from '@/components/sign-up'
 
 const Signup = () => {
     return (
-        <View>
-            <Text>Signup</Text>
-        </View>
+        <SignUpWrapper />
     )
 }
 

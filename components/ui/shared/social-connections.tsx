@@ -3,23 +3,23 @@ import { Button } from '@/components/ui/button';
 import { useColorScheme } from 'nativewind';
 import { Image, Platform, Text, View } from 'react-native';
 
-const SOCIAL_CONNECTION_STRATEGIES = [
-  {
-    type: 'oauth_google',
-    source: { uri: 'https://img.clerk.com/static/google.png?width=160' },
-    text: "Sign in with Google",
-    useTint: false,
-  },
-  {
-    type: 'oauth_apple',
-    source: { uri: 'https://img.clerk.com/static/apple.png?width=160' },
-    text: "Sign in with Apple",
-    useTint: true,
-  }
-];
 
-export function SocialConnections() {
+export function SocialConnections({ role = "signin" }: { role?: "signin" | "signup" }) {
   const { colorScheme } = useColorScheme();
+  const SOCIAL_CONNECTION_STRATEGIES = [
+    {
+      type: 'oauth_google',
+      source: { uri: 'https://img.clerk.com/static/google.png?width=160' },
+      text: `Sign ${role === "signin" ? "in" : "up"} with Google`,
+      useTint: false,
+    },
+    {
+      type: 'oauth_apple',
+      source: { uri: 'https://img.clerk.com/static/apple.png?width=160' },
+      text: `Sign ${role === "signin" ? "in" : "up"} with Apple`,
+      useTint: true,
+    }
+  ];
 
   return (
     <View className="gap-4 flex-col ">

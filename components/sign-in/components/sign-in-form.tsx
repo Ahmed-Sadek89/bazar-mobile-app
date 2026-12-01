@@ -19,6 +19,7 @@ const SigninForm = () => {
 
     const onSubmit = (values: SignInValues) => {
         console.log('submit', values)
+        router.push("/verified")
     }
 
     return (
