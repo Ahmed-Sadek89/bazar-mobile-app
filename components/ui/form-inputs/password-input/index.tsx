@@ -5,10 +5,16 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { Label } from '../../label';
 import { Input } from '../../input';
+import { PasswordRequirements } from './password-requirements';
 
-type PasswordInputProps = Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoComplete'>;
+type PasswordInputProps = { password?: string, showPasswordRequirements?: boolean } & Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoComplete'>;
 
-const PasswordInput = ({ ...inputProps }: PasswordInputProps) => {
+const PasswordInput = ({
+    password = "",
+    showPasswordRequirements = false,
+    ...inputProps
+}: PasswordInputProps) => {
+
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
     return (
@@ -37,6 +43,8 @@ const PasswordInput = ({ ...inputProps }: PasswordInputProps) => {
                     />
                 </Pressable>
             </View>
+            <PasswordRequirements password={password} showPasswordRequirements={showPasswordRequirements} />
+
         </View>
     );
 };

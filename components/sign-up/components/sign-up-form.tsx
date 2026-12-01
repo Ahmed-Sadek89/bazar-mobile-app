@@ -1,9 +1,9 @@
 import { View } from 'react-native'
 import { Button } from '@/components/ui/button'
-import PasswordInput from '@/components/ui/form-inputs/password-input/password-input'
+import PasswordInput from '@/components/ui/form-inputs/password-input'
 import BaseInput from '@/components/ui/form-inputs/base-input'
 import { Text as BazarText } from '@/components/ui/text'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import ErrorText from '@/components/ui/form-inputs/error-text'
 import { SignUpSchema, SignUpValues } from '@/schema/signup'
@@ -13,9 +13,15 @@ import { useRoute, useRouter } from 'expo-router'
 const SignUpForm = () => {
     const router = useRouter()
     const { control, handleSubmit, formState: { errors } } = useForm<SignUpValues>({
+        mode: "onBlur",
         resolver: zodResolver(SignUpSchema),
         defaultValues: { name: "", email: '', password: '' },
     })
+
+    const password = useWatch({
+        control,
+        name: 'password',
+    });
 
     const onSubmit = (values: SignUpValues) => {
         console.log('submit', values)
@@ -73,8 +79,9 @@ const SignUpForm = () => {
                             onBlur={onBlur}
                             onChangeText={onChange}
                             value={value}
+                            showPasswordRequirements
+                            password={password}
                         />
-                        {errors.password && <ErrorText error={errors.password.message} />}
                     </View>
                 )}
             />

@@ -1,6 +1,6 @@
 import { View, Text } from 'react-native'
 import { Button } from '@/components/ui/button'
-import PasswordInput from '@/components/ui/form-inputs/password-input/password-input'
+import PasswordInput from '@/components/ui/form-inputs/password-input'
 import BaseInput from '@/components/ui/form-inputs/base-input'
 import { useRouter } from 'expo-router'
 import { Text as BazarText } from '@/components/ui/text'
