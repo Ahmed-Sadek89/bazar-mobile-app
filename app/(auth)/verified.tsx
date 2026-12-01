@@ -8,7 +8,11 @@ import { Button } from '@/components/ui/button';
 const Verified = () => {
     const router = useRouter()
     return (
-        <BazarView className='items-center justify-center'>
+        <BazarView
+            additionalContentStyle={{
+                flex: 1, alignItems: "center", justifyContent: "center"
+            }}
+        >
             <View className='gap-y-4 w-full'>
                 <View className='items-center w-full justify-center'>
                     <Image

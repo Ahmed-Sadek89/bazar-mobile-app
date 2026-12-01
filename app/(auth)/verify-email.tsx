@@ -1,12 +1,8 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import BazarView from '@/components/layout/BazarView'
+import VerifyEmailWrapper from '@/components/verify-email'
 
 const VerifyEmail = () => {
     return (
-        <BazarView>
-            <Text>VerifyEmaisssl</Text>
-        </BazarView>
+        <VerifyEmailWrapper />
     )
 }
 
