@@ -3,6 +3,7 @@ import { Stack } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
 import "@/global.css";
+import { StatusBar } from "expo-status-bar";
 
 SplashScreen.preventAutoHideAsync()
 
@@ -28,10 +29,13 @@ const RootLayout = () => {
     if (!fontsLoaded) return null
 
     return (
-        <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name='(on-boarding)' />
-            <Stack.Screen name='(auth)' />
-        </Stack>
+        <>
+            <StatusBar style={"auto"} />
+            <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name='(on-boarding)' />
+                <Stack.Screen name='(auth)' />
+            </Stack>
+        </>
     )
 }
 

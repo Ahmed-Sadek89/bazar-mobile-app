@@ -1,11 +1,8 @@
-import BazarView from '@/components/layout/BazarView'
-import { Text } from 'react-native'
+import SignInWrapper from '@/components/sign-in'
 
 const Signin = () => {
     return (
-        <BazarView >
-            <Text>Signin</Text>
-        </BazarView>
+        <SignInWrapper />
     )
 }
 

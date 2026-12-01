@@ -1,28 +1,34 @@
-import React from 'react'
-import { LayoutChangeEvent, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { cn } from "@/lib/utils";
+import { LayoutChangeEvent, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface IBazarView {
-    className?: string | undefined,
-    children: React.ReactNode,
-    onLayout?: ((event: LayoutChangeEvent) => void) | undefined
+    className?: string;
+    children: React.ReactNode;
+    onLayout?: (event: LayoutChangeEvent) => void;
+    extraTopPadding?: number;
 }
+
 const BazarView = ({
-    className = "",
+    className = '',
     onLayout,
-    children
+    children,
+    extraTopPadding = 22,
 }: IBazarView) => {
-    const insets = useSafeAreaInsets()
+    const insets = useSafeAreaInsets();
 
     return (
         <View
-            style={{ paddingTop: insets.top + 22, paddingBottom: insets.bottom }}
-            className={`px-6 flex-1 bg-white ${className}`}
+            style={{
+                paddingTop: insets.top + extraTopPadding,
+                paddingBottom: insets.bottom,
+            }}
+            className={cn('px-6 flex-1 bg-white', className)}
             onLayout={onLayout}
         >
             {children}
         </View>
-    )
-}
+    );
+};
 
 export default BazarView

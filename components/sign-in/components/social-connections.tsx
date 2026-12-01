@@ -1,0 +1,49 @@
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { useColorScheme } from 'nativewind';
+import { Image, Platform, Text, View } from 'react-native';
+
+const SOCIAL_CONNECTION_STRATEGIES = [
+  {
+    type: 'oauth_google',
+    source: { uri: 'https://img.clerk.com/static/google.png?width=160' },
+    text: "Sign in with Google",
+    useTint: false,
+  },
+  {
+    type: 'oauth_apple',
+    source: { uri: 'https://img.clerk.com/static/apple.png?width=160' },
+    text: "Sign in with Apple",
+    useTint: true,
+  }
+];
+
+export function SocialConnections() {
+  const { colorScheme } = useColorScheme();
+
+  return (
+    <View className="gap-4 flex-col ">
+      {SOCIAL_CONNECTION_STRATEGIES.map((strategy) => {
+        return (
+          <Button
+            key={strategy.type}
+            variant="secondary"
+            size="md"
+            className="sm:flex-1 rounded-full bg-transparent border border-gray-200"
+            onPress={() => {
+              // TODO: Authenticate with social provider and navigate to protected screen if successful
+            }}>
+            <Image
+              className={cn('size-4', strategy.useTint && Platform.select({ web: 'dark:invert' }))}
+              tintColor={Platform.select({
+                native: strategy.useTint ? (colorScheme === 'dark' ? 'white' : 'black') : undefined,
+              })}
+              source={strategy.source}
+            />
+            <Text className='body-16-Medium text-gray-900'>{strategy.text}</Text>
+          </Button>
+        );
+      })}
+    </View>
+  );
+}
