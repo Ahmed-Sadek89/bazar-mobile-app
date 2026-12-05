@@ -14,6 +14,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-primary-500',
+        danger: 'bg-rose-500',
         secondary: 'bg-primary-50',
         link: 'bg-transparent',
       },
@@ -38,6 +39,7 @@ const buttonTextVariants = cva(
     variants: {
       variant: {
         primary: 'text-white',
+        danger: 'text-white',
         secondary: 'text-primary-500',
         link: 'text-primary-500',
       },
