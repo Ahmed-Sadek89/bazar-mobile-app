@@ -1,11 +1,8 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import NewPasswordWrapper from '@/components/new-password'
 
 const NewPassword = () => {
     return (
-        <View>
-            <Text>NewPassword</Text>
-        </View>
+        <NewPasswordWrapper />
     )
 }
 
