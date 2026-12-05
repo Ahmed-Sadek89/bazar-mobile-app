@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CELL_COUNT = 4;
+export const CELL_COUNT = 6;
 
 export const OTPSchema = z.object({
   otp: z

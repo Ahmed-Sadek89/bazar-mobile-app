@@ -51,4 +51,28 @@ module.exports = {
       },
     },
   },
+  plugins: [
+    plugin(({ addUtilities }) => {
+      addUtilities({
+        '.heading-h1': fontUtility('OpenSans-Bold', '700', '40px'),
+        '.heading-h2': fontUtility('OpenSans-Bold', '700', '32px', '1', '0'),
+        '.heading-h3': fontUtility('OpenSans-Bold', '700', '24px', '1.35', '-0.03em'),
+        '.heading-h4': fontUtility('OpenSans-Bold', '700', '20px', '1.4', '-0.03em'),
+        '.heading-h5': fontUtility('OpenSans-Bold', '700', '18px', '1.35', '-0.03em'),
+        '.heading-h6': fontUtility('OpenSans-Bold', '700', '16px', '1.5', '0.3px'),
+        '.body-18-medium': fontUtility('Roboto-Medium', '500', '18px', '1.5', '0.3px'),
+        '.body-16-SemiBold': fontUtility('Roboto-SemiBold', '600', '16px', '1.5'),
+        '.body-16-Medium': fontUtility('Roboto-Medium', '500', '16px', '1.5'),
+        '.body-16-Regular': fontUtility('Roboto-Regular', '400', '16px', '1.5'),
+        '.body-14-Bold': fontUtility('Roboto-Bold', '700', '14px', '1.4', '0.3px'),
+        '.body-14-SemiBold': fontUtility('Roboto-SemiBold', '600', '14px', '1.4'),
+        '.body-14-Medium': fontUtility('Roboto-Medium', '500', '14px', '1.4'),
+        '.body-14-Regular': fontUtility('Roboto-Regular', '400', '14px', '1.4'),
+        '.body-12-Bold': fontUtility('Roboto-Bold', '700', '12px', '1.35', '0.3px'),
+        '.body-12-SemiBold': fontUtility('Roboto-SemiBold', '600', '12px', '1.35'),
+        '.body-12-Medium': fontUtility('Roboto-Medium', '500', '12px', '1.35'),
+        '.body-12-Regular': fontUtility('Roboto-Regular', '400', '12px', '1.35'),
+      });
+    }),
+  ],
 };

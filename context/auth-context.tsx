@@ -21,7 +21,9 @@ interface IAuthContext {
     user: IUser | null
     handleSignIn: ({ email, password }: ISigninPayload) => Promise<void>
     handleSignUp: ({ name, email, password }: ISignupPayload) => Promise<void>,
-    handleSignout: () => Promise<void>
+    handleSignout: () => Promise<void>,
+    verifyEmail(code: string): Promise<void>
+    resendEmailVerification(): Promise<void>
 }
 
 export const AuthContext = createContext<IAuthContext | null>(null)
@@ -44,14 +46,16 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
 
     const handleSignUp = async ({ name, email, password }: ISignupPayload) => {
         try {
-            const payload = account.create({
+            await account.create({
                 userId: ID.unique(),
                 email,
                 password,
-                name,
+                name
             })
-            console.log({ payload })
-            // const payload = await account.createEmailPasswordSession({ email, password })
+            await account.createEmailPasswordSession({ email, password })
+            const updatedUser = await account.get()
+            setUser(updatedUser)
+            await account.createEmailVerificationOTP()
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
             console.log(errorPayload)
@@ -75,8 +79,46 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             const user = await account.get()
             console.log({ user })
             setUser(user)
-        } catch (error) {
-            console.log("no user logged in!")
+        } catch (err) {
+            const errorPayload = err instanceof Error ? err.message : 'User not found'
+            console.log(errorPayload)
+            throw new Error(errorPayload)
+        }
+    }
+
+    async function verifyEmail(
+        code: string
+    ) {
+        if (!user) {
+            throw new Error('You must be signed in to verify your email')
+        }
+        try {
+            const userId = user.$id
+            await account.updateEmailVerificationOTP({
+                userId,
+                secret: code,
+            })
+            const updatedUser = await account.get()
+            setUser(updatedUser)
+        } catch (err) {
+            const errorPayload = err instanceof Error ? err.message : 'Email verification failed'
+            console.log(errorPayload)
+            throw new Error(errorPayload)
+        }
+    }
+
+    async function resendEmailVerification() {
+        if (!user) {
+            throw new Error('You must be signed in to verify your email')
+        }
+        try {
+            await account.createEmailVerificationOTP()
+        } catch (err) {
+            const errorPayload = err instanceof Error
+                ? err.message
+                : 'Failed to resend verification email'
+
+            throw new Error(errorPayload)
         }
     }
 
@@ -89,7 +131,9 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             user,
             handleSignIn,
             handleSignUp,
-            handleSignout
+            handleSignout,
+            verifyEmail,
+            resendEmailVerification
         }}>
             {children}
         </AuthContext.Provider>

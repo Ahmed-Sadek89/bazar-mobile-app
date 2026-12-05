@@ -18,12 +18,12 @@ const SignUpForm = () => {
     const router = useRouter()
     const {
         control,
-        handleSubmit, 
+        handleSubmit,
         formState: { errors, isSubmitting }
     } = useForm<SignUpValues>({
         mode: "onBlur",
         resolver: zodResolver(SignUpSchema),
-        defaultValues: { name: "", email: '', password: '' },
+        defaultValues: { name: "", email: '', password: '', confirmPassword: "" },
     })
 
     const password = useWatch({
@@ -100,6 +100,24 @@ const SignUpForm = () => {
                             showPasswordRequirements
                             password={password}
                         />
+                    </View>
+                )}
+            />
+            <Controller
+                control={control}
+                name="confirmPassword"
+                render={({ field: { onBlur, onChange, value } }) => (
+                    <View className="gap-1.5">
+                        <PasswordInput
+                            label='Confirm password'
+                            id='confirmPassword'
+                            placeholder="confirm your password"
+                            onBlur={onBlur}
+                            onChangeText={onChange}
+                            value={value}
+                            editable={!isSubmitting}
+                        />
+                        {errors.confirmPassword && <ErrorText error={errors.confirmPassword.message} />}
                     </View>
                 )}
             />

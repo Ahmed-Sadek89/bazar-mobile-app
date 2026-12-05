@@ -8,6 +8,9 @@ import { Input } from '../../input';
 import { PasswordRequirements } from './password-requirements';
 
 type PasswordInputProps = {
+    id?: string,
+    label?: string,
+    placeholder?: string,
     password?: string,
     showPasswordRequirements?: boolean
     editable?: boolean
@@ -16,6 +19,9 @@ type PasswordInputProps = {
     Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoComplete'>;
 
 const PasswordInput = ({
+    id = "password",
+    label = "Password",
+    placeholder = "Your password",
     password = "",
     showPasswordRequirements = false,
     editable = true,
@@ -26,16 +32,16 @@ const PasswordInput = ({
 
     return (
         <View className="gap-1.5">
-            <Label htmlFor="password" className='body-14-Medium text-gray-900'>Password</Label>
+            <Label htmlFor={id} className='body-14-Medium text-gray-900'>{label}</Label>
 
             <View className="relative justify-center">
                 <Input
-                    id="password"
+                    id={id}
                     secureTextEntry={!isPasswordVisible}
                     returnKeyType="send"
                     className="pr-12"
                     editable={editable}
-                    placeholder="Your password"
+                    placeholder={placeholder}
                     {...inputProps}
                 />
 

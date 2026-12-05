@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import BazarView from '../layout/BazarView';
 import OTPForm from '../ui/shared/otp-form';
 import { ArrowLeft } from 'lucide-react-native';
@@ -8,7 +8,7 @@ interface IVerifyFormWrapper {
   description: string,
   valueTarget: string,
   returnMethon: () => void
-  otpResend: () => void
+  otpResend: () => Promise<void>
   onSubmit: ({ otp }: {
     otp: string;
   }) => Promise<void>
@@ -26,22 +26,19 @@ export default function VerifyFormWrapper({
   return (
     <BazarView
       additionalContentStyle={{
-        height: "100%"
+        height: "100%",
+        display: "flex",
+        alignItems: "flex-start"
       }}
     >
-      <View className="w-full mt-10">
-        <Pressable onPress={returnMethon}>
-          <ArrowLeft size={30} />
-        </Pressable>
-      </View>
+      <ArrowLeft size={30} onPress={returnMethon} />
       <View className='w-full flex-1 justify-center items-center'>
-
         <View className='items-center justify-center'>
           <Text className="heading-h3 mb-2 text-gray-900">{title}</Text>
           <Text className="text-gray-500 body-16-Regular text-center">
             {description}
           </Text>
-          <Text className="text-gray-900 body-16-Regular text-center">
+          <Text className="text-gray-900 body-12-Regular text-center">
             {valueTarget}
           </Text>
         </View>
