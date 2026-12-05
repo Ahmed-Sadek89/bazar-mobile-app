@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native'
+import { View } from 'react-native'
 import { Button } from '@/components/ui/button'
 import PasswordInput from '@/components/ui/form-inputs/password-input'
 import BaseInput from '@/components/ui/form-inputs/base-input'
@@ -27,7 +27,7 @@ const SigninForm = () => {
         try {
             await handleSignIn(values)
             toast("Welcome back!", "success")
-            router.push("/verified")
+            router.push("/(home)/homepage")
         } catch (error) {
             toast(error instanceof Error ? error.message : 'Sign in failed', "danger")
             console.log("sign in failed!")
@@ -81,8 +81,10 @@ const SigninForm = () => {
             >
                 <BazarText>Forget Password?</BazarText>
             </Button>
-            <Button className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>
-                <BazarText>Login </BazarText>
+            <Button
+                disabled={isSubmitting}
+                className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>
+                <BazarText>{isSubmitting ? "Loading..." : "Login"} </BazarText>
             </Button>
         </View>
     )

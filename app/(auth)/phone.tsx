@@ -1,14 +1,22 @@
 import PhoneWrapper from '@/components/phone-form'
+import useToastShow from '@/hook/use-toast-show'
 import { PhoneFormValues } from '@/schema/phone-form'
 import { useRouter } from 'expo-router'
-import parsePhoneNumberFromString, { CountryCode } from 'libphonenumber-js'
 
 const Phone = () => {
     const router = useRouter()
+    const toast = useToastShow()
     const onSubmit = async ({ phone, country }: PhoneFormValues) => {
-        const e164 = parsePhoneNumberFromString(phone, country as CountryCode)!.number
-        router.push("/(auth)/verify-phone")
-        console.log(e164)
+        try {
+            // const e164 = parsePhoneNumberFromString(phone, country as CountryCode)!.number
+            toast("Phone added Successfully!, please verify your phone number", "success")
+            router.push("/(auth)/verify-phone")
+        } catch (err) {
+            const message = err instanceof Error
+                ? err.message
+                : 'Failed to send phone verification'
+            toast(message, "danger")
+        }
     }
 
     return (

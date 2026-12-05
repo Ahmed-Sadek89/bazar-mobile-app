@@ -20,7 +20,8 @@ type PhoneInputProps<TFormValues extends FieldValues> = {
     setValue: UseFormSetValue<TFormValues>
     trigger: UseFormTrigger<TFormValues>
     phoneName: FieldPathByValue<TFormValues, string>
-    countryName: FieldPathByValue<TFormValues, string>
+    countryName: FieldPathByValue<TFormValues, string>,
+    editable?: boolean
 }
 
 const PhoneInput = <TFormValues extends FieldValues>({
@@ -28,6 +29,7 @@ const PhoneInput = <TFormValues extends FieldValues>({
     setValue,
     trigger,
     phoneName,
+    editable = true,
     countryName,
 }: PhoneInputProps<TFormValues>) => {
     const [showPicker, setShowPicker] = useState(false)
@@ -36,7 +38,7 @@ const PhoneInput = <TFormValues extends FieldValues>({
 
     return (
 
-        <>
+        <View className='gap-1.5'>
             <Controller
                 control={control}
                 name={phoneName}
@@ -48,6 +50,7 @@ const PhoneInput = <TFormValues extends FieldValues>({
                         >
                             <Pressable
                                 onPress={() => setShowPicker(true)}
+                                disabled={!editable}
                                 className="flex-row items-center gap-x-2 pr-3 mr-3 border-r border-gray-200"
                             >
                                 <Text className="text-xl">{flag}</Text>
@@ -57,6 +60,7 @@ const PhoneInput = <TFormValues extends FieldValues>({
                             <View className="flex-1">
                                 <Input
                                     id={phoneName}
+                                    editable={editable}
                                     value={value}
                                     onChangeText={(text) => onChange(text.replace(/[^\d\s]/g, ''))}
                                     onBlur={onBlur}
@@ -82,7 +86,7 @@ const PhoneInput = <TFormValues extends FieldValues>({
                     trigger(phoneName)
                 }}
             />
-        </>
+        </View>
     )
 }
 

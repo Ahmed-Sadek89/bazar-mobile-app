@@ -7,9 +7,11 @@ import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import ErrorText from '@/components/ui/form-inputs/error-text'
 import { SignUpSchema, SignUpValues } from '@/schema/signup'
-import { useRoute, useRouter } from 'expo-router'
+import { useRouter } from 'expo-router'
 import useAuthContext from '@/hook/use-auth-context'
 import useToastShow from '@/hook/use-toast-show'
+import PhoneInput from '@/components/ui/form-inputs/phone-input'
+import parsePhoneNumberFromString, { CountryCode } from 'libphonenumber-js'
 
 
 const SignUpForm = () => {
@@ -18,12 +20,14 @@ const SignUpForm = () => {
     const router = useRouter()
     const {
         control,
+        setValue,
+        trigger,
         handleSubmit,
         formState: { errors, isSubmitting }
     } = useForm<SignUpValues>({
         mode: "onBlur",
         resolver: zodResolver(SignUpSchema),
-        defaultValues: { name: "", email: '', password: '', confirmPassword: "" },
+        defaultValues: { name: "", email: '', phone: '', country: 'EG', password: '', confirmPassword: "" },
     })
 
     const password = useWatch({
@@ -31,10 +35,18 @@ const SignUpForm = () => {
         name: 'password',
     });
 
-    const onSubmit = async (values: SignUpValues) => {
-        console.log('submit', values)
+    const onSubmit = async ({ name, email, phone, country, password }: SignUpValues) => {
         try {
-            await handleSignUp(values)
+            const phoneWithContryCode =
+                parsePhoneNumberFromString(phone, country as CountryCode)!
+                    .number
+
+            await handleSignUp({
+                name,
+                email,
+                password,
+                phone: phoneWithContryCode
+            })
             toast("Signup success, Please verify your email", "success")
             router.push("/verify-email")
         } catch (error) {
@@ -85,6 +97,14 @@ const SignUpForm = () => {
                         {errors.email && <ErrorText error={errors.email.message} />}
                     </View>
                 )}
+            />
+            <PhoneInput
+                control={control}
+                setValue={setValue}
+                trigger={trigger}
+                phoneName="phone"
+                editable={!isSubmitting}
+                countryName="country"
             />
             <Controller
                 control={control}

@@ -66,6 +66,7 @@ const PhoneForm = ({
                             setValue={setValue}
                             trigger={trigger}
                             phoneName="phone"
+                            editable={!isSubmitting}
                             countryName="country"
                         />
                     </View>
@@ -76,7 +77,9 @@ const PhoneForm = ({
                         disabled={isSubmitting}
                         onPress={handleSubmit(onSubmit)}
                     >
-                        <BazarText>Continue</BazarText>
+                        <BazarText>
+                            {isSubmitting ? 'Loading...' : 'Continue'}
+                        </BazarText>
                     </Button>
                 </View>
             </View>
