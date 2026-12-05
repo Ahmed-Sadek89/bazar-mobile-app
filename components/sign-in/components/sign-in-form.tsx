@@ -8,20 +8,27 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { SignInSchema, SignInValues } from '@/schema/signin'
 import ErrorText from '@/components/ui/form-inputs/error-text'
+import useAuthContext from '@/hook/use-auth-context'
 
 
 const SigninForm = () => {
     const router = useRouter()
-    const { control, handleSubmit, formState: { errors } } = useForm<SignInValues>({
+    const { handleSignIn } = useAuthContext()
+    const { control, handleSubmit, formState: { errors, isLoading } } = useForm<SignInValues>({
         resolver: zodResolver(SignInSchema),
         defaultValues: { email: '', password: '' },
     })
 
-    const onSubmit = (values: SignInValues) => {
-        console.log('submit', values)
-        router.push("/verified")
+    const onSubmit = async (values: SignInValues) => {
+        try {
+            await handleSignIn(values)
+            router.push("/verified")
+        } catch (error) {
+            console.error(error)
+            console.log("sign in failed!")
+        }
     }
-
+    console.log({ isLoading })
     return (
         <View className="gap-6 w-full">
             <Controller

@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { PortalHost } from '@rn-primitives/portal';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import AuthContextProvider from '@/context/auth-context';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -32,16 +33,18 @@ const RootLayout = () => {
   if (!fontsLoaded) return null;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <BottomSheetModalProvider>
-        <StatusBar style={'light'} />
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(on-boarding)" />
-          <Stack.Screen name="(auth)" />
-        </Stack>
-        <PortalHost />
-      </BottomSheetModalProvider>
-    </GestureHandlerRootView>
+    <AuthContextProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <BottomSheetModalProvider>
+          <StatusBar style={'light'} />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(on-boarding)" />
+            <Stack.Screen name="(auth)" />
+          </Stack>
+          <PortalHost />
+        </BottomSheetModalProvider>
+      </GestureHandlerRootView>
+    </AuthContextProvider>
   );
 };
 
