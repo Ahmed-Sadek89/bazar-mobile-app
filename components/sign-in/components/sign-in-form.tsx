@@ -9,10 +9,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { SignInSchema, SignInValues } from '@/schema/signin'
 import ErrorText from '@/components/ui/form-inputs/error-text'
 import useAuthContext from '@/hook/use-auth-context'
+import useToastShow from '@/hook/use-toast-show'
 
 
 const SigninForm = () => {
     const router = useRouter()
+    const toast = useToastShow()
     const { handleSignIn } = useAuthContext()
     const { control, handleSubmit, formState: { errors, isLoading } } = useForm<SignInValues>({
         resolver: zodResolver(SignInSchema),
@@ -22,9 +24,10 @@ const SigninForm = () => {
     const onSubmit = async (values: SignInValues) => {
         try {
             await handleSignIn(values)
+            toast("Welcome back!", "success")
             router.push("/verified")
         } catch (error) {
-            console.error(error)
+            toast(error instanceof Error ? error.message : 'Sign in failed', "danger")
             console.log("sign in failed!")
         }
     }

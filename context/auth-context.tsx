@@ -37,7 +37,7 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             setUser(payload)
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
-            console.error(errorPayload)
+            console.log(errorPayload)
             throw new Error(errorPayload)
         }
     }
@@ -67,7 +67,7 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             setUser(null)
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign out failed'
-            console.error(errorPayload)
+            console.log(errorPayload)
             throw new Error(errorPayload)
         }
     }
