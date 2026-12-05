@@ -24,7 +24,7 @@ const OnBoardingLayout = ({
     const router = useRouter();
 
     return (
-        <BazarView >
+        <BazarView additionalContentStyle={{ height: "100%" }}>
             <View className=" items-start">
                 <Button
                     onPress={() => router.push(skipHref as any)}
@@ -40,32 +40,32 @@ const OnBoardingLayout = ({
                     className="w-full h-[320px]"
                     resizeMode="contain"
                 />
-            </View>
-            <View className="flex flex-col gap-y-3 my-5">
-                <Text className="text-center heading-h3 text-gray-900">
-                    {title}
-                </Text>
-                <Text className="text-center text-gray-500 body-16-Regular">
-                    {description}
-                </Text>
-            </View>
-            <View className="w-full gap-y-3">
-                <Button
-                    onPress={() => router.push(activeLinkHref as any)}
-                    size="lg"
-                    className="rounded-xl"
-                >
-                    <BazarText>{activeLinkText}</BazarText>
-                </Button>
+                <View className="flex flex-col gap-y-3 my-5">
+                    <Text className="text-center heading-h3 text-gray-900">
+                        {title}
+                    </Text>
+                    <Text className="text-center text-gray-500 body-16-Regular">
+                        {description}
+                    </Text>
+                </View>
+                <View className="w-full gap-y-3">
+                    <Button
+                        onPress={() => router.push(activeLinkHref as any)}
+                        size="lg"
+                        className="rounded-xl"
+                    >
+                        <BazarText>{activeLinkText}</BazarText>
+                    </Button>
 
-                <Button
-                    onPress={() => router.push("/(auth)/signin")}
-                    variant="secondary"
-                    size="lg"
-                    className="rounded-xl"
-                >
-                    <BazarText>Sign in</BazarText>
-                </Button>
+                    <Button
+                        onPress={() => router.push("/(auth)/signin")}
+                        variant="secondary"
+                        size="lg"
+                        className="rounded-xl"
+                    >
+                        <BazarText>Sign in</BazarText>
+                    </Button>
+                </View>
             </View>
         </BazarView>
     )

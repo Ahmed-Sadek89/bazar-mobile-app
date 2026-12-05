@@ -22,7 +22,7 @@ export function SocialConnections({ role = "signin" }: { role?: "signin" | "sign
   ];
 
   return (
-    <View className="gap-4 flex-col ">
+    <View className="gap-4 flex-col w-full">
       {SOCIAL_CONNECTION_STRATEGIES.map((strategy) => {
         return (
           <Button

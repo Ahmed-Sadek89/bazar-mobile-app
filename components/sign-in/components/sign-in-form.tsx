@@ -23,7 +23,7 @@ const SigninForm = () => {
     }
 
     return (
-        <View className="gap-6">
+        <View className="gap-6 w-full">
             <Controller
                 control={control}
                 name="email"
