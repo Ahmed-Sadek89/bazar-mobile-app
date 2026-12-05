@@ -16,7 +16,9 @@ const SigninForm = () => {
     const router = useRouter()
     const toast = useToastShow()
     const { handleSignIn } = useAuthContext()
-    const { control, handleSubmit, formState: { errors, isLoading } } = useForm<SignInValues>({
+    const {
+        control, handleSubmit, formState: { errors, isSubmitting }
+    } = useForm<SignInValues>({
         resolver: zodResolver(SignInSchema),
         defaultValues: { email: '', password: '' },
     })
@@ -31,7 +33,6 @@ const SigninForm = () => {
             console.log("sign in failed!")
         }
     }
-    console.log({ isLoading })
     return (
         <View className="gap-6 w-full">
             <Controller
@@ -40,6 +41,7 @@ const SigninForm = () => {
                 render={({ field: { onBlur, onChange, value } }) => (
                     <View className="gap-1.5">
                         <BaseInput
+                            editable={!isSubmitting}
                             id="email"
                             keyboardType="email-address"
                             label="Email"
@@ -61,6 +63,7 @@ const SigninForm = () => {
                     <View className="gap-1.5">
                         <PasswordInput
                             autoComplete="password"
+                            editable={!isSubmitting}
                             onBlur={onBlur}
                             onChangeText={onChange}
                             value={value}
@@ -74,6 +77,7 @@ const SigninForm = () => {
                 size="sm"
                 className="justify-start"
                 onPress={() => router.push('/forget-password')}
+                disabled={isSubmitting}
             >
                 <BazarText>Forget Password?</BazarText>
             </Button>

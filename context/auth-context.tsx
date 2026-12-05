@@ -1,6 +1,6 @@
 import { account } from '@/lib/appwrite'
 import React, { createContext, useEffect, useState } from 'react'
-import { Models } from 'react-native-appwrite'
+import { ID, Models } from 'react-native-appwrite'
 
 
 export interface IUser extends Models.User<{
@@ -13,14 +13,14 @@ export interface ISigninPayload {
 }
 
 export interface ISignupPayload extends ISigninPayload {
-    username: string
+    name: string
 }
 
 
 interface IAuthContext {
     user: IUser | null
     handleSignIn: ({ email, password }: ISigninPayload) => Promise<void>
-    // handleSignUp: ({ username, email, password }: ISignupPayload) => Promise<void>,
+    handleSignUp: ({ name, email, password }: ISignupPayload) => Promise<void>,
     handleSignout: () => Promise<void>
 }
 
@@ -42,24 +42,22 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
     }
 
-    // const handleSignUp = async ({ username, email, password }: ISignupPayload) => {
-    //     if (!username || !email || !password) return
-    //     try {
-    //         await account.create({
-    //             userId: ID.unique(),
-    //             email,
-    //             password,
-    //             name: username,
-    //         })
-    //         const payload = await account.createEmailPasswordSession({ email, password })
-    //         setUser(payload)
-
-    //     } catch (err) {
-    //         const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
-    //         console.error(errorPayload)
-    //         throw new Error(errorPayload)
-    //     }
-    // }
+    const handleSignUp = async ({ name, email, password }: ISignupPayload) => {
+        try {
+            const payload = account.create({
+                userId: ID.unique(),
+                email,
+                password,
+                name,
+            })
+            console.log({ payload })
+            // const payload = await account.createEmailPasswordSession({ email, password })
+        } catch (err) {
+            const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
+            console.log(errorPayload)
+            throw new Error(errorPayload)
+        }
+    }
 
     const handleSignout = async () => {
         try {
@@ -90,7 +88,7 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         <AuthContext.Provider value={{
             user,
             handleSignIn,
-            // handleSignUp,
+            handleSignUp,
             handleSignout
         }}>
             {children}

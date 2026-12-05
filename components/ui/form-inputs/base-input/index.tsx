@@ -8,12 +8,15 @@ interface IBaseInput extends Pick<TextInputProps, 'value' | 'onBlur' | 'onChange
     id: string,
     placeholder: string,
     keyboardType: KeyboardTypeOptions,
+    editable?: boolean,
+
 }
 const BaseInput = ({
     label,
     id,
     placeholder,
     keyboardType,
+    editable = true,
     ...inputProps
 }: IBaseInput) => {
     return (
@@ -23,6 +26,7 @@ const BaseInput = ({
                 id={id}
                 placeholder={placeholder}
                 keyboardType={keyboardType}
+                editable={editable}
                 {...inputProps}
             />
         </View>

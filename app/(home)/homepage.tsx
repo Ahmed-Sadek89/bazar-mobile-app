@@ -4,13 +4,16 @@ import { Button } from '@/components/ui/button'
 import { Text } from 'react-native'
 import useAuthContext from '@/hook/use-auth-context'
 import useToastShow from '@/hook/use-toast-show'
+import { useRouter } from 'expo-router'
 
 const Homepage = () => {
+    const router = useRouter()
     const { handleSignout } = useAuthContext()
     const toast = useToastShow()
     const handleLogout = async () => {
         try {
             await handleSignout()
+            router.push("/(auth)/signin")
             toast("logged out !", "normal")
             console.log("logged out !")
         } catch (error) {

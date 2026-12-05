@@ -8,11 +8,19 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import ErrorText from '@/components/ui/form-inputs/error-text'
 import { SignUpSchema, SignUpValues } from '@/schema/signup'
 import { useRoute, useRouter } from 'expo-router'
+import useAuthContext from '@/hook/use-auth-context'
+import useToastShow from '@/hook/use-toast-show'
 
 
 const SignUpForm = () => {
+    const { handleSignUp } = useAuthContext()
+    const toast = useToastShow()
     const router = useRouter()
-    const { control, handleSubmit, formState: { errors } } = useForm<SignUpValues>({
+    const {
+        control,
+        handleSubmit, 
+        formState: { errors, isSubmitting }
+    } = useForm<SignUpValues>({
         mode: "onBlur",
         resolver: zodResolver(SignUpSchema),
         defaultValues: { name: "", email: '', password: '' },
@@ -23,9 +31,16 @@ const SignUpForm = () => {
         name: 'password',
     });
 
-    const onSubmit = (values: SignUpValues) => {
+    const onSubmit = async (values: SignUpValues) => {
         console.log('submit', values)
-        router.push("/verify-email")
+        try {
+            await handleSignUp(values)
+            toast("Signup success, Please verify your email", "success")
+            router.push("/verify-email")
+        } catch (error) {
+            const errorPayload = error instanceof Error ? error.message : 'Sign in failed'
+            toast(errorPayload, "danger")
+        }
     }
 
     return (
@@ -40,6 +55,7 @@ const SignUpForm = () => {
                             keyboardType="default"
                             label="Name"
                             placeholder="Your name"
+                            editable={!isSubmitting}
                             autoCapitalize="none"
                             onBlur={onBlur}
                             onChangeText={onChange}
@@ -59,6 +75,7 @@ const SignUpForm = () => {
                             keyboardType="email-address"
                             label="Email"
                             placeholder="Your email"
+                            editable={!isSubmitting}
                             autoCapitalize="none"
                             autoComplete="email"
                             onBlur={onBlur}
@@ -78,6 +95,7 @@ const SignUpForm = () => {
                             autoComplete="password"
                             onBlur={onBlur}
                             onChangeText={onChange}
+                            editable={!isSubmitting}
                             value={value}
                             showPasswordRequirements
                             password={password}
@@ -85,8 +103,13 @@ const SignUpForm = () => {
                     </View>
                 )}
             />
-            <Button className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>
-                <BazarText>Register </BazarText>
+            <Button
+                className="w-full rounded-full"
+                size="lg"
+                onPress={handleSubmit(onSubmit)}
+                disabled={isSubmitting}
+            >
+                <BazarText>{isSubmitting ? "Loading..." : "Register"} </BazarText>
             </Button>
         </View>
     )

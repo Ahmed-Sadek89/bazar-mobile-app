@@ -7,11 +7,18 @@ import { Label } from '../../label';
 import { Input } from '../../input';
 import { PasswordRequirements } from './password-requirements';
 
-type PasswordInputProps = { password?: string, showPasswordRequirements?: boolean } & Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoComplete'>;
+type PasswordInputProps = {
+    password?: string,
+    showPasswordRequirements?: boolean
+    editable?: boolean
+}
+    &
+    Pick<TextInputProps, 'value' | 'onBlur' | 'onChangeText' | 'autoComplete'>;
 
 const PasswordInput = ({
     password = "",
     showPasswordRequirements = false,
+    editable = true,
     ...inputProps
 }: PasswordInputProps) => {
 
@@ -27,12 +34,14 @@ const PasswordInput = ({
                     secureTextEntry={!isPasswordVisible}
                     returnKeyType="send"
                     className="pr-12"
+                    editable={editable}
                     placeholder="Your password"
                     {...inputProps}
                 />
 
                 <Pressable
                     onPress={() => setIsPasswordVisible((prev) => !prev)}
+                    disabled={!editable}
                     className="absolute right-4 items-center justify-center"
                     hitSlop={10}
                 >
