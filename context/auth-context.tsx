@@ -20,7 +20,8 @@ export interface ISignupPayload extends ISigninPayload {
 
 interface IAuthContext {
     user: IUser | null
-    handleSignIn: ({ email, password }: ISigninPayload) => Promise<void>
+    isLoading: boolean
+    handleSignIn: ({ email, password }: ISigninPayload) => Promise<IUser>
     handleSignUp: ({ name, email, password }: ISignupPayload) => Promise<void>,
     handleSignout: () => Promise<void>,
     verifyEmail(code: string): Promise<void>
@@ -33,13 +34,25 @@ export const AuthContext = createContext<IAuthContext | null>(null)
 
 const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
     const [user, setUser] = useState<IUser | null>(null)
+    const [isLoading, setIsLoading] = useState(true)
 
     const handleSignIn = async ({ email, password }: ISigninPayload) => {
-        if (!email || !password) return
+        if (!email || !password) {
+            throw new Error('Email and password are required')
+        }
+
         try {
             await account.createEmailPasswordSession({ email, password })
             const payload = await account.get()
             setUser(payload)
+
+            if (!payload.emailVerification) {
+                await account.createEmailVerificationOTP()
+            } else if (!payload.phoneVerification) {
+                await account.createPhoneVerification()
+            }
+
+            return payload
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
             console.log(errorPayload)
@@ -84,12 +97,11 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
     async function getInitialUserValue() {
         try {
             const user = await account.get()
-            console.log({ user })
             setUser(user)
-        } catch (err) {
-            const errorPayload = err instanceof Error ? err.message : 'User not found'
-            console.log(errorPayload)
-            throw new Error(errorPayload)
+        } catch {
+            setUser(null)
+        } finally {
+            setIsLoading(false)
         }
     }
 
@@ -178,6 +190,7 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
     return (
         <AuthContext.Provider value={{
             user,
+            isLoading,
             handleSignIn,
             handleSignUp,
             handleSignout,

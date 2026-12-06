@@ -5,6 +5,7 @@ import { OTPFormValues } from '@/schema/otp';
 import { useRouter } from 'expo-router';
 
 const VerifyEmail = () => {
+    console.log("first")
     const { verifyEmail, user, resendEmailVerification } = useAuthContext()
     const toast = useToastShow()
     const router = useRouter()

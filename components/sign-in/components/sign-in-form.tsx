@@ -25,14 +25,34 @@ const SigninForm = () => {
 
     const onSubmit = async (values: SignInValues) => {
         try {
-            await handleSignIn(values)
-            toast("Welcome back!", "success")
-            router.push("/(home)/homepage")
+            const user = await handleSignIn(values);
+
+            if (!user) {
+                throw new Error("Unable to retrieve user information");
+            }
+            console.log({ email: user.emailVerification, phone: user.phoneVerification })
+            if (!user.emailVerification) {
+                toast("Please verify your email", "normal");
+                router.replace("/(auth)/verify-email");
+                return;
+            }
+
+            if (!user.phoneVerification) {
+                toast("Please verify your phone", "normal");
+                router.replace("/(auth)/verify-phone");
+                return;
+            }
+
+            toast("Welcome back!", "success");
+            router.replace("/(home)/homepage");
+
         } catch (error) {
-            toast(error instanceof Error ? error.message : 'Sign in failed', "danger")
-            console.log("sign in failed!")
+            toast(
+                error instanceof Error ? error.message : "Sign in failed",
+                "danger"
+            );
         }
-    }
+    };
     return (
         <View className="gap-6 w-full">
             <Controller
