@@ -44,6 +44,9 @@ importers:
       expo-constants:
         specifier: ~56.0.19
         version: 56.0.27(expo@56.0.24)(react-native@0.85.3(@babel/core@7.29.16(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(supports-color@8.1.1)
+      expo-file-system:
+        specifier: ~56.0.11
+        version: 56.0.11(expo@56.0.24)(react-native@0.85.3(@babel/core@7.29.16(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))
       expo-font:
         specifier: ~56.0.7
         version: 56.0.7(expo@56.0.24)(react-native@0.85.3(@babel/core@7.29.16(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.3)(supports-color@8.1.1))(react@19.2.3)
@@ -71,6 +74,9 @@ importers:
       nativewind:
         specifier: ^4.2.6
         version: 4.2.7(c8a7fdd46d1cc42e1196e3578300a63c)
+      node-appwrite:
+        specifier: ^32.6.0
+        version: 32.6.0
       react:
         specifier: 19.2.3
         version: 19.2.3
@@ -2817,6 +2823,10 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
+  node-appwrite@32.6.0:
+    resolution: {integrity: sha512-tO+5JP6oplaxFyBzAEzXFNGksf/km0XvIDnjYIDXmae0KQVxF9Lq6SpfOog09luxivrXid6SPQpiCfDJbU+MVg==}
+    engines: {node: '>=20.0.0'}
+
   node-fetch@2.7.0:
     resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
     engines: {node: 4.x || >=6.0.0}
@@ -3633,6 +3643,10 @@ packages:
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
+  undici@6.29.2:
+    resolution: {integrity: sha512-C+UmjyhIX6k9Mtr3VtxoPU6FmxV44MSEX/y/TSJG67OkAAYdrCUyBf9V9WGGejinKm/x3vj9CYCTmF5NV0cq2w==}
+    engines: {node: '>=18.17'}
 
   unicode-canonical-property-names-ecmascript@2.0.1:
     resolution: {integrity: sha512-dA8WbNeb2a6oQzAQ55YlT5vQAWGV9WXOsi3SskE3bcCdM0P4SDd+24zS/OCacdRq5BkdsRj9q3Pg6YyQoxIGqg==}
@@ -7075,6 +7089,11 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
+  node-appwrite@32.6.0:
+    dependencies:
+      json-bigint: 1.0.0
+      undici: 6.29.2
+
   node-fetch@2.7.0:
     dependencies:
       whatwg-url: 5.0.0
@@ -7834,6 +7853,8 @@ snapshots:
   ua-parser-js@1.0.41: {}
 
   undici-types@8.9.0: {}
+
+  undici@6.29.2: {}
 
   unicode-canonical-property-names-ecmascript@2.0.1: {}
 

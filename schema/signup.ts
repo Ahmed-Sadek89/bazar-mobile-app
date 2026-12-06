@@ -1,9 +1,5 @@
 
 import { z } from 'zod';
-import {
-    parsePhoneNumberFromString,
-    type CountryCode,
-} from 'libphonenumber-js';
 
 export const SignUpSchema = z.object({
     name: z.string()
@@ -12,12 +8,6 @@ export const SignUpSchema = z.object({
 
     email: z.string()
         .email('Enter a valid email address'),
-
-    phone: z.string()
-        .min(1, 'Phone number is required'),
-
-    country: z.string()
-        .min(1, 'Please select your country'),
 
     password: z.string()
         .min(8, 'Password must be at least 8 characters')
@@ -38,19 +28,6 @@ export const SignUpSchema = z.object({
         });
     }
 
-    // Phone validation
-    const parsed = parsePhoneNumberFromString(
-        data.phone,
-        data.country as CountryCode
-    );
-
-    if (!parsed?.isValid()) {
-        context.addIssue({
-            code: 'custom',
-            path: ['phone'],
-            message: 'Invalid phone number',
-        });
-    }
 });
 
 export type SignUpValues = z.infer<typeof SignUpSchema>;

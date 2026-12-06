@@ -27,7 +27,7 @@ const SignUpForm = () => {
     } = useForm<SignUpValues>({
         mode: "onBlur",
         resolver: zodResolver(SignUpSchema),
-        defaultValues: { name: "", email: '', phone: '', country: 'EG', password: '', confirmPassword: "" },
+        defaultValues: { name: "", email: '', password: '', confirmPassword: "" },
     })
 
     const password = useWatch({
@@ -35,17 +35,12 @@ const SignUpForm = () => {
         name: 'password',
     });
 
-    const onSubmit = async ({ name, email, phone, country, password }: SignUpValues) => {
+    const onSubmit = async ({ name, email, password }: SignUpValues) => {
         try {
-            const phoneWithContryCode =
-                parsePhoneNumberFromString(phone, country as CountryCode)!
-                    .number
-
             await handleSignUp({
                 name,
                 email,
                 password,
-                phone: phoneWithContryCode
             })
             toast("Signup success, Please verify your email", "success")
             router.push("/verify-email")
@@ -97,15 +92,7 @@ const SignUpForm = () => {
                         {errors.email && <ErrorText error={errors.email.message} />}
                     </View>
                 )}
-            />
-            <PhoneInput
-                control={control}
-                setValue={setValue}
-                trigger={trigger}
-                phoneName="phone"
-                editable={!isSubmitting}
-                countryName="country"
-            />
+            /> 
             <Controller
                 control={control}
                 name="password"

@@ -18,10 +18,10 @@ const VerifyEmail = () => {
         try {
             await verifyEmail(otp)
             console.log("email varification otp = ", otp);
-            toast("Email verified Successfully!, please enter your phone number for verify also", "success")
-            router.push("/(auth)/verify-phone")
+            router.push("/(auth)/verified")
+            toast("Email verified Successfully!", "success")
         } catch (error) {
-            const errorPayload = error instanceof Error ? error.message : 'Email verify faild failed'
+            const errorPayload = error instanceof Error ? error.message : 'Email verifed failed'
             toast(errorPayload, "danger")
             console.log(error)
         }

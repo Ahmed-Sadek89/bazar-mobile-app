@@ -37,12 +37,6 @@ const SigninForm = () => {
                 return;
             }
 
-            if (!user.phoneVerification) {
-                toast("Please verify your phone", "normal");
-                router.replace("/(auth)/verify-phone");
-                return;
-            }
-
             toast("Welcome back!", "success");
             router.replace("/(home)/homepage");
 

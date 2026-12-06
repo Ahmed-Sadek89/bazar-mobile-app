@@ -4,7 +4,7 @@
     "slug": "bazar-mobile-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/favicon.png",
     "scheme": "bazar-mobile-app",
     "userInterfaceStyle": "automatic",
     "assetBundlePatterns": [
@@ -16,9 +16,10 @@
     "android": {
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/images/main-logo.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.ahmedsadek4.bazarmobileapp"
     },
     "web": {
       "bundler": "metro",
@@ -43,6 +44,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5f414782-9972-4723-92de-90e03ea28dc4"
+      }
     }
   }
 }

@@ -14,7 +14,6 @@ export interface ISigninPayload {
 
 export interface ISignupPayload extends ISigninPayload {
     name: string,
-    phone: string
 }
 
 
@@ -26,8 +25,6 @@ interface IAuthContext {
     handleSignout: () => Promise<void>,
     verifyEmail(code: string): Promise<void>
     resendEmailVerification(): Promise<void>
-    verifyPhone: (code: string) => Promise<void>,
-    resendPhoneVerification: () => Promise<void>
 }
 
 export const AuthContext = createContext<IAuthContext | null>(null)
@@ -42,16 +39,14 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
 
         try {
+            await account.deleteSession({ sessionId: 'current' }).catch(err => { console.log({ err }) })
             await account.createEmailPasswordSession({ email, password })
             const payload = await account.get()
-            setUser(payload)
 
             if (!payload.emailVerification) {
                 await account.createEmailVerificationOTP()
-            } else if (!payload.phoneVerification) {
-                await account.createPhoneVerification()
             }
-
+            setUser(payload)
             return payload
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
@@ -60,24 +55,23 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
     }
 
-    const handleSignUp = async ({ name, email, phone, password }: ISignupPayload) => {
+    const handleSignUp = async ({ name, email, password }: ISignupPayload) => {
+
         try {
+            await account.deleteSession({ sessionId: 'current' }).catch(() => { })
+
             await account.create({
                 userId: ID.unique(),
                 email,
                 password,
-                name
+                name,
             })
             await account.createEmailPasswordSession({ email, password })
-            await account.updatePhone({
-                phone,
-                password,
-            });
             await account.createEmailVerificationOTP()
             const updatedUser = await account.get()
             setUser(updatedUser)
         } catch (err) {
-            const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
+            const errorPayload = err instanceof Error ? err.message : 'Sign up failed'
             console.log(errorPayload)
             throw new Error(errorPayload)
         }
@@ -97,6 +91,7 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
     async function getInitialUserValue() {
         try {
             const user = await account.get()
+            console.log({ user })
             setUser(user)
         } catch {
             setUser(null)
@@ -117,7 +112,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
                 userId,
                 secret: code,
             })
-            await account.createPhoneVerification()
             const updatedUser = await account.get()
             setUser(updatedUser)
         } catch (err) {
@@ -142,47 +136,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
     }
 
-
-    const verifyPhone = async (code: string) => {
-        if (!user) {
-            throw new Error('You must be signed in to verify your phone')
-        }
-
-        try {
-            await account.updatePhoneVerification({
-                userId: user.$id,
-                secret: code,
-            })
-
-            const updatedUser = await account.get()
-            setUser(updatedUser)
-        } catch (err) {
-            const message = err instanceof Error
-                ? err.message
-                : 'Phone verification failed'
-
-            throw new Error(message)
-        }
-    }
-
-    const resendPhoneVerification = async () => {
-        if (!user) {
-            throw new Error('You must be signed in')
-        }
-
-        try {
-            await account.createPhoneVerification()
-        } catch (err) {
-            const message = err instanceof Error
-                ? err.message
-                : 'Failed to resend phone verification'
-
-            throw new Error(message)
-        }
-    }
-
-
-
     useEffect(() => {
         getInitialUserValue()
     }, [])
@@ -195,9 +148,7 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             handleSignUp,
             handleSignout,
             verifyEmail,
-            resendEmailVerification,
-            verifyPhone,
-            resendPhoneVerification
+            resendEmailVerification
         }}>
             {children}
         </AuthContext.Provider>
