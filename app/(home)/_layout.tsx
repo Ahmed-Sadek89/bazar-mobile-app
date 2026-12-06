@@ -4,7 +4,7 @@ import { Redirect, Stack } from 'expo-router'
 const HomeLayout = () => {
     const { user, isLoading } = useAuthContext()
 
-    // Wait for Appwrite to restore any existing session before deciding where
+    // Wait for Supabase to restore any existing session before deciding where
     // to redirect; otherwise a signed-in user can be redirected prematurely.
     if (isLoading) return null
 

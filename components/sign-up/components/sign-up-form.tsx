@@ -47,7 +47,7 @@ const SignUpForm = () => {
                 password,
                 phone: phoneWithContryCode
             })
-            toast("Signup success, Please verify your email", "success")
+            toast("We sent a verification code to your email", "success")
             router.push("/verify-email")
         } catch (error) {
             const errorPayload = error instanceof Error ? error.message : 'Sign in failed'
