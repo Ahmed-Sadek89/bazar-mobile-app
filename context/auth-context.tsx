@@ -16,6 +16,9 @@ export interface ISignupPayload extends ISigninPayload {
     name: string,
 }
 
+export interface IChangePassowrd {
+    userId: string, secret: string, password: string
+}
 
 interface IAuthContext {
     user: IUser | null
@@ -25,7 +28,8 @@ interface IAuthContext {
     handleSignout: () => Promise<void>,
     verifyEmail(code: string): Promise<void>
     resendEmailVerification(): Promise<void>,
-    sendRecoveryEmailOTP(email: string): Promise<Models.Token>
+    sendRecoveryEmailOTP(email: string): Promise<Models.Token>,
+    changePassword({ userId, secret, password }: IChangePassowrd): Promise<Models.Token>
 }
 
 export const AuthContext = createContext<IAuthContext | null>(null)
@@ -144,10 +148,13 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
 
     async function sendRecoveryEmailOTP(email: string) {
         try {
-            return await account.createRecoveryOTP({
+            const response = await account.createRecoveryOTP({
                 email,
                 phrase: true
             })
+
+            console.log({ response });
+            return response
         } catch (error) {
             const errorPayload = error instanceof Error
                 ? error.message
@@ -157,6 +164,24 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
 
     }
+
+    async function changePassword({ userId, secret, password }: IChangePassowrd) {
+        try {
+            return await account.updateRecoveryOTP({
+                userId,
+                secret, // otp
+                password, // new password
+            });
+        } catch (error) {
+            const errorPayload = error instanceof Error
+                ? error.message
+                : 'Failed to Change password'
+
+            throw new Error(errorPayload)
+        }
+
+    }
+
     return (
         <AuthContext.Provider value={{
             user,
@@ -166,7 +191,8 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             handleSignout,
             verifyEmail,
             resendEmailVerification,
-            sendRecoveryEmailOTP
+            sendRecoveryEmailOTP,
+            changePassword
         }}>
             {children}
         </AuthContext.Provider>

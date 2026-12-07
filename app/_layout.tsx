@@ -9,7 +9,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import AuthContextProvider from '@/context/auth-context';
 import { ToastProvider } from 'react-native-toast-notifications'
-import { HandFist, Icon, ThumbsDown, ThumbsUp } from 'lucide-react-native';
+import { HandFist, ThumbsDown, ThumbsUp } from 'lucide-react-native';
 
 SplashScreen.preventAutoHideAsync();
 

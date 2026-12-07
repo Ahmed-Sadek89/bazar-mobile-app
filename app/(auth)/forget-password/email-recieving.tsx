@@ -1,12 +1,31 @@
 import { useRouter } from 'expo-router'
 import EmailForm from '@/components/email-form'
 import { EmailValues } from '@/schema/email'
+import useAuthContext from '@/hook/use-auth-context'
+import useToastShow from '@/hook/use-toast-show'
 
 const EmailRecieving = () => {
     const router = useRouter()
+    const { sendRecoveryEmailOTP } = useAuthContext();
+    const toast = useToastShow()
+
     const onSubmit = async ({ email }: EmailValues) => {
-        router.push("/(auth)/forget-password/email-verify")
-        console.log("email verified ", email)
+        try {
+            const { userId } = await sendRecoveryEmailOTP(email)
+            router.push({
+                pathname: '/(auth)/forget-password/email-verify',
+                params: {
+                    email,
+                    userId
+                },
+            })
+            toast("If this email is registered, you will receive an OTP.", "normal")
+
+        } catch (error) {
+            const errorPayload = error instanceof Error ? error.message : 'Failed to resend verification email recovery'
+            toast(errorPayload, "danger")
+            console.log(error)
+        }
     }
     return (
         <EmailForm

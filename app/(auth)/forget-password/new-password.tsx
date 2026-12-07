@@ -1,9 +1,7 @@
 import NewPasswordWrapper from '@/components/new-password'
 
 const NewPassword = () => {
-    return (
-        <NewPasswordWrapper />
-    )
+    return <NewPasswordWrapper />
 }
 
 export default NewPassword

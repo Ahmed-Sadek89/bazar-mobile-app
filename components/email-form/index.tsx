@@ -65,6 +65,7 @@ const EmailForm = ({
                                         autoCapitalize="none"
                                         autoComplete="email"
                                         onBlur={onBlur}
+                                        editable={!isSubmitting}
                                         onChangeText={onChange}
                                         value={value}
                                     />
@@ -80,7 +81,7 @@ const EmailForm = ({
                         disabled={isSubmitting}
                         onPress={handleSubmit(onSubmit)}
                     >
-                        <BazarText>Continue</BazarText>
+                        <BazarText>{isSubmitting ? "Loading..." : "Continue"}</BazarText>
                     </Button>
                 </View>
             </View>

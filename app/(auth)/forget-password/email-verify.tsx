@@ -1,23 +1,45 @@
 import VerifyFormWrapper from '@/components/verify-form'
+import useAuthContext from '@/hook/use-auth-context';
 import { OTPFormValues } from '@/schema/otp';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 
 const EmailVerify = () => {
     const router = useRouter()
+    const { sendRecoveryEmailOTP } = useAuthContext();
+    const { email, userId } = useLocalSearchParams<{
+        email: string
+        userId: string
+    }>()
+
+    console.log({ email, userId })
+
     const otpResend = async () => {
-        console.log("email otp resend");
+        const { userId } = await sendRecoveryEmailOTP(email)
+        router.push({
+            pathname: '/(auth)/forget-password/email-verify',
+            params: {
+                email,
+                userId
+            },
+        })
     };
 
     const onSubmit = async ({ otp }: OTPFormValues) => {
-        // call your verify API here
-        console.log("email varification otp = ", otp);
-        router.push("/(auth)/forget-password/new-password")
+        router.push({
+            pathname: '/(auth)/forget-password/new-password',
+            params: {
+                email,
+                userId,
+                secret: otp
+            },
+        })
+
     };
     return (
         <VerifyFormWrapper
             title="Verification Email"
             description="Please enter the code we just sent to email"
-            valueTarget="Johndoe@gmail.com"
+            valueTarget={email}
             returnMethon={() => router.push("/(auth)/forget-password/email-recieving" as any)}
             otpResend={otpResend}
             onSubmit={onSubmit}
