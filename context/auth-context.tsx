@@ -24,7 +24,8 @@ interface IAuthContext {
     handleSignUp: ({ name, email, password }: ISignupPayload) => Promise<void>,
     handleSignout: () => Promise<void>,
     verifyEmail(code: string): Promise<void>
-    resendEmailVerification(): Promise<void>
+    resendEmailVerification(): Promise<void>,
+    sendRecoveryEmailOTP(email: string): Promise<Models.Token>
 }
 
 export const AuthContext = createContext<IAuthContext | null>(null)
@@ -140,6 +141,22 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
         getInitialUserValue()
     }, [])
 
+
+    async function sendRecoveryEmailOTP(email: string) {
+        try {
+            return await account.createRecoveryOTP({
+                email,
+                phrase: true
+            })
+        } catch (error) {
+            const errorPayload = error instanceof Error
+                ? error.message
+                : 'Failed to resend verification email recovery'
+
+            throw new Error(errorPayload)
+        }
+
+    }
     return (
         <AuthContext.Provider value={{
             user,
@@ -148,7 +165,8 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             handleSignUp,
             handleSignout,
             verifyEmail,
-            resendEmailVerification
+            resendEmailVerification,
+            sendRecoveryEmailOTP
         }}>
             {children}
         </AuthContext.Provider>

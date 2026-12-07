@@ -15,7 +15,7 @@ const SignInWrapper = () => {
         title='Welcome Back 👋'
         description='Sign to your account'
       />
-      <View className="flex-1 items-center justify-center gap-6">
+      <View className="mt-16 items-center justify-center gap-6">
         <SigninForm />
         <View className="justify-center items-center flex-row">
           <Text className='body-16-Medium text-gray-500'>Don&apos;t have an account?{' '}</Text>

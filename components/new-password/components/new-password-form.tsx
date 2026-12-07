@@ -17,7 +17,7 @@ const NewPasswordForm = () => {
 
     const onSubmit = (values: NewPasswordValues) => {
         console.log('submit', values)
-        router.push("/(auth)/forget-password/verify")
+        router.push("/(auth)/forget-password/verified")
     }
 
     return (

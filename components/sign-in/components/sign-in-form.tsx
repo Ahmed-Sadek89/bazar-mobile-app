@@ -30,7 +30,6 @@ const SigninForm = () => {
             if (!user) {
                 throw new Error("Unable to retrieve user information");
             }
-            console.log({ email: user.emailVerification, phone: user.phoneVerification })
             if (!user.emailVerification) {
                 toast("Please verify your email", "normal");
                 router.replace("/(auth)/verify-email");
@@ -81,20 +80,12 @@ const SigninForm = () => {
                             onBlur={onBlur}
                             onChangeText={onChange}
                             value={value}
+                            showForgetPasswordLink
                         />
                         {errors.password && <ErrorText error={errors.password.message} />}
                     </View>
                 )}
             />
-            <Button
-                variant="link"
-                size="sm"
-                className="justify-start"
-                onPress={() => router.replace('/forget-password/email')}
-                disabled={isSubmitting}
-            >
-                <BazarText>Forget Password?</BazarText>
-            </Button>
             <Button
                 disabled={isSubmitting}
                 className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>

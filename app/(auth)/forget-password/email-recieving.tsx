@@ -2,10 +2,10 @@ import { useRouter } from 'expo-router'
 import EmailForm from '@/components/email-form'
 import { EmailValues } from '@/schema/email'
 
-const ForgetPasswordEmail = () => {
+const EmailRecieving = () => {
     const router = useRouter()
     const onSubmit = async ({ email }: EmailValues) => {
-        router.push("/(auth)/forget-password/email/verify")
+        router.push("/(auth)/forget-password/email-verify")
         console.log("email verified ", email)
     }
     return (
@@ -18,4 +18,4 @@ const ForgetPasswordEmail = () => {
     )
 }
 
-export default ForgetPasswordEmail
+export default EmailRecieving

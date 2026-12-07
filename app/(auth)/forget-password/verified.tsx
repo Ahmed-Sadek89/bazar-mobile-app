@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router'
 import VerifiedScreen from '@/components/verified-screen'
 
-const NewPassword = () => {
+const Verified = () => {
     const router = useRouter()
     return (
         <VerifiedScreen
@@ -12,4 +12,4 @@ const NewPassword = () => {
     )
 }
 
-export default NewPassword
+export default Verified
