@@ -12,7 +12,7 @@ const ForgetPasswordEmail = () => {
         <EmailForm
             title='Reset Password'
             description='Please enter your email, we will send verification code to your email.'
-            returnMethon={() => router.push("/(auth)/forget-password")}
+            returnMethon={() => router.push("/(auth)/signin")}
             onSubmit={onSubmit}
         />
     )

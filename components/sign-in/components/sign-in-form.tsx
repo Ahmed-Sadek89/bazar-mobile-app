@@ -90,7 +90,7 @@ const SigninForm = () => {
                 variant="link"
                 size="sm"
                 className="justify-start"
-                onPress={() => router.push('/forget-password')}
+                onPress={() => router.replace('/forget-password/email')}
                 disabled={isSubmitting}
             >
                 <BazarText>Forget Password?</BazarText>
