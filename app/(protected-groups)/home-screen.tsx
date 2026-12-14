@@ -6,7 +6,7 @@ import useAuthContext from '@/hook/use-auth-context'
 import useToastShow from '@/hook/use-toast-show'
 import { useRouter } from 'expo-router'
 
-const Homepage = () => {
+const HomeScreen = () => {
     const router = useRouter()
     const { handleSignout } = useAuthContext()
     const toast = useToastShow()
@@ -23,7 +23,7 @@ const Homepage = () => {
     }
     return (
         <BazarView>
-            <Text>Homepage</Text>
+            <Text>HomeScreen</Text>
             <Button
                 size={"sm"}
                 variant={"danger"}
@@ -37,4 +37,4 @@ const Homepage = () => {
     )
 }
 
-export default Homepage
+export default HomeScreen

@@ -37,7 +37,7 @@ const SigninForm = () => {
             }
 
             toast("Welcome back!", "success");
-            router.replace("/(home)/homepage");
+            router.replace("/(protected-groups)/home-screen");
 
         } catch (error) {
             toast(

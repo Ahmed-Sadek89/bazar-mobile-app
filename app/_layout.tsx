@@ -75,7 +75,7 @@ const RootLayout = () => {
       <AuthContextProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <BottomSheetModalProvider>
-            <StatusBar style={'light'} />
+            <StatusBar style={'auto'} />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(on-boarding)" />
               <Stack.Screen name="(auth)" />

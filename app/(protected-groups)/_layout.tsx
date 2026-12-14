@@ -1,0 +1,81 @@
+import LoggedUserContext from '@/context/logged-user-context'
+import { Ionicons } from '@expo/vector-icons'
+import { Tabs } from 'expo-router'
+
+const ProtectedGroupLayout = () => {
+    const cartCount = true ? 10 : undefined
+    return (
+        <LoggedUserContext>
+            <Tabs
+                screenOptions={{
+                    headerShown: false,
+                    tabBarStyle: { backgroundColor: "#fff", paddingTop: 10, height: 90 },
+                    tabBarActiveTintColor: "#54408C",
+                    tabBarInactiveTintColor: "#A6A6A6",
+                }}
+            >
+                <Tabs.Screen
+                    name="home-screen"
+                    options={{
+                        title: "Home",
+                        tabBarIcon: ({ focused }) => (
+                            <Ionicons
+                                size={24}
+                                name={"home-sharp"}
+                                color={focused ? "#54408C" : "#A6A6A6"}
+                            />
+                        )
+                    }}
+                />
+                <Tabs.Screen
+                    name="categories"
+                    options={{
+                        title: "Category",
+                        tabBarIcon: ({ focused }) => (
+                            <Ionicons
+                                size={24}
+                                name={"file-tray-stacked"}
+                                color={focused ? "#54408C" : "#A6A6A6"}
+                            />
+                        )
+                    }}
+                />
+                <Tabs.Screen
+                    name="cart"
+                    options={{
+                        title: "Cart",
+                        tabBarBadge: cartCount,
+                        tabBarBadgeStyle: {
+                            backgroundColor: "#EF5A56",
+                            color: "#fff",
+                            fontSize: 11,
+                        },
+                        tabBarIcon: ({ focused }) => (
+                            <Ionicons
+                                size={24}
+                                name={"cart"}
+                                color={focused ? "#54408C" : "#A6A6A6"}
+                            />
+                        )
+                    }}
+                />
+                <Tabs.Screen
+                    name="profile"
+                    options={{
+                        title: "Profile",
+                        tabBarIcon: ({ focused }) => (
+                            <Ionicons
+                                size={24}
+                                name={"person"}
+                                color={focused ? "#54408C" : "#A6A6A6"}
+                            />
+                        )
+                    }}
+                />
+                <Tabs.Screen name='vendors' options={{ href: null }} />
+            </Tabs>
+        </LoggedUserContext>
+    )
+}
+
+export default ProtectedGroupLayout

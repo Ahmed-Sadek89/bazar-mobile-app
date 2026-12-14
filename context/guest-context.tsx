@@ -8,7 +8,7 @@ const GuestContext = ({ children }: { children: React.ReactNode }) => {
     if (isLoading) return null
 
     if (user && user.emailVerification) {
-        return <Redirect href="/(home)/homepage" />
+        return <Redirect href="/(protected-groups)/home-screen" />
     }
 
     return (

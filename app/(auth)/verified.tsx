@@ -7,7 +7,7 @@ const Verified = () => {
         <VerifiedScreen
             title='Congratulation!'
             description='your account is complete, please enjoy the best menu from us.'
-            routeAction={() => router.push("/(home)/homepage")}
+            routeAction={() => router.push("/(protected-groups)/home-screen")}
         />
     )
 }
