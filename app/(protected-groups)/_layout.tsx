@@ -73,6 +73,7 @@ const ProtectedGroupLayout = () => {
                     }}
                 />
                 <Tabs.Screen name='vendors' options={{ href: null }} />
+                <Tabs.Screen name='notfication' options={{ href: null }} />
             </Tabs>
         </LoggedUserContext>
     )
