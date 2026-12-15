@@ -1,5 +1,7 @@
 import { View, Text } from 'react-native'
 import Books from './components/books'
+import Vendors from './components/vendors'
+import Authors from './components/authors'
 
 const HomeScreenWrapper = () => {
     return (
@@ -8,12 +10,8 @@ const HomeScreenWrapper = () => {
                 <Text>offers</Text>
             </View>
             <Books />
-            <View>
-                <Text>vendors</Text>
-            </View>
-            <View>
-                <Text>authors</Text>
-            </View>
+            <Vendors />
+            <Authors />
         </>
     )
 }

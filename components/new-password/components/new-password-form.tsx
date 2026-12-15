@@ -50,7 +50,6 @@ const NewPasswordForm = () => {
                 "Failed to change password. The OTP may be invalid or expired, or the email may not be registered.",
                 "danger"
             )
-            console.log(error)
         }
     }
 

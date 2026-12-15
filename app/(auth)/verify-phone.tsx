@@ -15,13 +15,11 @@ const VerifyPhone = () => {
     const onSubmit = async ({ otp }: OTPFormValues) => {
         try {
             // await verifyPhone(otp)
-            console.log("phone varification otp = ", otp);
             router.push("/(auth)/verified")
             toast("Phone number verified Successfully!", "success")
         } catch (error) {
             const errorPayload = error instanceof Error ? error.message : 'Phone number verify faild failed'
             toast(errorPayload, "danger")
-            console.log(error)
         }
     };
     return (

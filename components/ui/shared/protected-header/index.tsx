@@ -25,7 +25,7 @@ const ProtectedHeader = ({
     const router = useRouter();
     const notificationCount = 5
     return (
-        <View className='bg-white gap-y-6'>
+        <View className='bg-white gap-y-6 sticky top-0'>
             <View className='items-center justify-between w-full flex-row'>
                 {
                     showBackLeft &&

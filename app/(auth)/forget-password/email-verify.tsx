@@ -11,7 +11,6 @@ const EmailVerify = () => {
         userId: string
     }>()
 
-    console.log({ email, userId })
 
     const otpResend = async () => {
         const { userId } = await sendRecoveryEmailOTP(email)

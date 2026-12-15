@@ -24,7 +24,6 @@ const EmailRecieving = () => {
         } catch (error) {
             const errorPayload = error instanceof Error ? error.message : 'Failed to resend verification email recovery'
             toast(errorPayload, "danger")
-            console.log(error)
         }
     }
     return (

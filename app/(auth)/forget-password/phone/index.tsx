@@ -8,7 +8,6 @@ const ForgetPasswordPhone = () => {
     const onSubmit = async ({ phone, country }: PhoneFormValues) => {
         const e164 = parsePhoneNumberFromString(phone, country as CountryCode)!.number
         router.push("/(auth)/forget-password/phone/verify")
-        console.log(e164)
     }
 
     return (

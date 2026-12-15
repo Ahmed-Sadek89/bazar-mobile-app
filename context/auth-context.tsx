@@ -55,7 +55,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             return payload
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign in failed'
-            console.log(errorPayload)
             throw new Error(errorPayload)
         }
     }
@@ -77,7 +76,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             setUser(updatedUser)
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign up failed'
-            console.log(errorPayload)
             throw new Error(errorPayload)
         }
     }
@@ -88,7 +86,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             setUser(null)
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Sign out failed'
-            console.log(errorPayload)
             throw new Error(errorPayload)
         }
     }
@@ -121,7 +118,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
             setUser(updatedUser)
         } catch (err) {
             const errorPayload = err instanceof Error ? err.message : 'Email verification failed'
-            console.log(errorPayload)
             throw new Error(errorPayload)
         }
     }
@@ -153,7 +149,6 @@ const AuthContextProvider = ({ children }: { children: React.ReactNode }) => {
                 phrase: true
             })
 
-            console.log({ response });
             return response
         } catch (error) {
             const errorPayload = error instanceof Error

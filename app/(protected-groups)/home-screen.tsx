@@ -6,7 +6,7 @@ import { View } from 'react-native'
 const HomeScreen = () => {
     return (
         <BazarView >
-            <View className='gap-y-10'>
+            <View className='gap-y-12 mb-10'>
                 <ProtectedHeader
                     showSearchLeft
                     centerTitle='Home'

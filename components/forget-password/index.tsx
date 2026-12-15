@@ -24,7 +24,6 @@ const ForgetPasswordWrapper = () => {
 
     const onSubmit = ({ contactMethod }: ForgetPasswordFormValues) => {
         // Use contactMethod to request the matching password-reset flow.
-        console.log({ contactMethod });
         router.push(resetPasswordRoutes[contactMethod] as any);
 
     };

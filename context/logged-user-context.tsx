@@ -13,7 +13,6 @@ const LoggedUserContext = ({ children }: { children: React.ReactNode }) => {
     if (user && !user.emailVerification) {
         return <Redirect href="/(auth)/verify-email" />
     }
-    console.log({userrr: user})
     return (
         <>
             {children}

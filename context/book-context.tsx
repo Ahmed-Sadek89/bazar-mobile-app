@@ -55,7 +55,6 @@ const BookContextProvider = ({ children }: { children: React.ReactNode }) => {
             }
 
         } catch (error) {
-            console.log({ error })
 
             const errorPayload = error instanceof Error
                 ? error.message

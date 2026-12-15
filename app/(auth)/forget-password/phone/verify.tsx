@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 
 const ForgetPasswordVerifyPhone = () => {
   const router = useRouter()
-  const otpResend = () => {
+  const otpResend = async () => {
     console.log("phone otp resend");
   };
 
