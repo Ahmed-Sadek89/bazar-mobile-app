@@ -45,6 +45,7 @@ const Books = () => {
                             bookImage={item.image_url}
                             title={item.name}
                             price={item.price}
+                            discount={item.discount}
                         />
                     )}
                     ListEmptyComponent={

@@ -21,26 +21,26 @@ function getRequiredEnv(name: string): string {
 const client = new Client()
     .setEndpoint(getRequiredEnv("EXPO_PUBLIC_APPWRITE_ENDPOINT"))
     .setProject(getRequiredEnv("EXPO_PUBLIC_APPWRITE_PROJECT_ID"))
-    .setKey(getRequiredEnv("APPWRITE_API_KEY"));
+    .setKey(getRequiredEnv("EXPO_PUBLIC_APPWRITE_API_KEY"));
 
 const databases = new Databases(client);
 
-const DATABASE_ID = getRequiredEnv("APPWRITE_DATABASE_ID");
+const DATABASE_ID = getRequiredEnv("EXPO_PUBLIC_APPWRITE_DATABASE_ID");
 
 const CATEGORY_BOOKS_COLLECTION_ID = getRequiredEnv(
-    "APPWRITE_CATEGORY_BOOKS_COLLECTION_ID"
+    "EXPO_PUBLIC_APPWRITE_CATEGORY_BOOKS_COLLECTION_ID"
 );
 
 const BOOKS_COLLECTION_ID = getRequiredEnv(
-    "APPWRITE_BOOKS_COLLECTION_ID"
+    "EXPO_PUBLIC_APPWRITE_BOOKS_COLLECTION_ID"
 );
 
 const VENDORS_COLLECTION_ID = getRequiredEnv(
-    "APPWRITE_VENDORS_COLLECTION_ID"
+    "EXPO_PUBLIC_APPWRITE_VENDORS_COLLECTION_ID"
 );
 
 const AUTHORS_COLLECTION_ID = getRequiredEnv(
-    "APPWRITE_AUTHORS_COLLECTION_ID"
+    "EXPO_PUBLIC_APPWRITE_AUTHORS_COLLECTION_ID"
 );
 
 const RECORDS_LIMIT = 60;
@@ -583,6 +583,7 @@ async function createBooks(
                 price: getRandomPrice(),
                 rating: getRandomRating(),
                 vendor_id: vendor.$id,
+                discount: Math.floor(Math.random() * 101)
             }
         );
 

@@ -2,10 +2,11 @@
 import { databases } from '@/lib/appwrite'
 import { IRequestPayload, IResponsePayload } from '@/types'
 import React, { createContext } from 'react'
-import { Query } from 'react-native-appwrite'
+import { Models, Query } from 'react-native-appwrite'
 
 interface IBookContext {
-    getBooks: (payload: IRequestPayload) => Promise<IResponsePayload>
+    getBooks: (payload: IRequestPayload) => Promise<IResponsePayload>,
+    getTopBooksDiscounted: () => Promise<Models.DefaultDocument[]>
 }
 
 export const BookContext = createContext<IBookContext | null>(null)
@@ -64,8 +65,38 @@ const BookContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
     }
 
+    const getTopBooksDiscounted = async (): Promise<Models.DefaultDocument[]> => {
+
+
+        const queries = [
+
+            Query.greaterThanEqual('discount', 50),
+            Query.lessThanEqual('discount', 75),
+            Query.orderRandom(),
+            Query.limit(5),
+        ]
+
+
+        try {
+            const response = await databases.listDocuments(
+                DATABASE_ID,
+                BOOKS_COLLECTION_ID,
+                queries
+            )
+
+            return response.documents
+
+        } catch (error) {
+
+            const errorPayload = error instanceof Error
+                ? error.message
+                : 'Failed to get discounted books'
+
+            throw new Error(errorPayload)
+        }
+    }
     return (
-        <BookContext.Provider value={{ getBooks }}>
+        <BookContext.Provider value={{ getBooks, getTopBooksDiscounted }}>
             {children}
         </BookContext.Provider>
     )

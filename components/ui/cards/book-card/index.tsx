@@ -1,16 +1,18 @@
 import { useState } from 'react'
-import { Text, Pressable, Image } from 'react-native'
+import { Text, Pressable, Image, View } from 'react-native'
 
 interface IBookCard {
     bookImage: string,
     title: string,
     price: number,
+    discount: number,
 }
 
 const BookCard = ({
     bookImage,
     title,
-    price
+    price,
+    discount
 }: IBookCard) => {
     const [imageError, setImageError] = useState(false)
 
@@ -34,7 +36,10 @@ const BookCard = ({
                 className='rounded-xl overflow-hidden'
             />
             <Text className='body-14-Medium text-gray-900'>{title}</Text>
-            <Text className='text-primary-500 body-12-Bold'>$ {price}</Text>
+            <View className='w-full flex-row items-center justify-start '>
+                <Text className='text-primary-500 body-12-Bold'>$ {price}</Text>
+                <Text className='text-primary-500 body-12-Bold'>% {discount}</Text>
+            </View>
         </Pressable>
     )
 }
