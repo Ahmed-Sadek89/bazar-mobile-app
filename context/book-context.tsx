@@ -5,6 +5,7 @@ import React, { createContext } from 'react'
 import { Models, Query } from 'react-native-appwrite'
 
 interface IBookContext {
+    getBookById: (id: string) => Promise<Models.DefaultDocument>,
     getBooks: (payload: IRequestPayload) => Promise<IResponsePayload>,
     getTopBooksDiscounted: () => Promise<Models.DefaultDocument[]>
 }
@@ -95,8 +96,46 @@ const BookContextProvider = ({ children }: { children: React.ReactNode }) => {
             throw new Error(errorPayload)
         }
     }
+
+    const getBookById = async (id: string): Promise<Models.DefaultDocument> => {
+        try {
+            const response = await databases.getDocument(
+                DATABASE_ID,
+                BOOKS_COLLECTION_ID,
+                id,
+                [
+                    Query.select([
+                        '*',
+                        'author_id.id',
+                        'author_id.name',
+                        'author_id.image_url',
+                        'author_id.category_author_id.name',
+                        'vendor_id.image_url',
+                        'vendor_id.name',
+                        'category_book_id.name',
+                    ]),
+                ]
+            )
+
+            return response
+
+        } catch (error) {
+            const errorPayload = error instanceof Error
+                ? error.message
+                : 'Failed to get book'
+
+            throw new Error(errorPayload)
+        }
+    }
+
     return (
-        <BookContext.Provider value={{ getBooks, getTopBooksDiscounted }}>
+        <BookContext.Provider
+            value={{
+                getBookById,
+                getBooks,
+                getTopBooksDiscounted
+            }}
+        >
             {children}
         </BookContext.Provider>
     )

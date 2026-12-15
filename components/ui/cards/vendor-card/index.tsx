@@ -16,8 +16,8 @@ const VendorCard = ({
                 sourceImage={vendorImage}
                 accessibilityLabel={title}
                 fadeDuration={300}
-                style={{ width: 70, height: 47 }}
-                resizeMode="cover"
+                style={{ width: 40, height: 40 }}
+                resizeMode="contain"
                 className='rounded-xl border-none'
                 skeletonClasses='rounded-xl'
             />

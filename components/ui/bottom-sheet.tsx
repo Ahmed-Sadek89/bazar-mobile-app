@@ -1,8 +1,10 @@
+
 import { ReactNode, useCallback, useEffect, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
+  BottomSheetScrollView,
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet'
 
@@ -10,6 +12,7 @@ interface BazarBottomSheetProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   children: ReactNode
+  footer?: ReactNode
   snapPoints?: Array<number | string>
 }
 
@@ -17,16 +20,11 @@ const BazarBottomSheet = ({
   open,
   onOpenChange,
   children,
+  footer,
   snapPoints: providedSnapPoints
 }: BazarBottomSheetProps) => {
   const sheetRef = useRef<BottomSheetModal>(null)
-  useEffect(() => {
-    if (open) {
-      sheetRef.current?.present()
-    } else {
-      sheetRef.current?.dismiss()
-    }
-  }, [open])
+
   const snapPoints = useMemo(
     () => providedSnapPoints ?? ['75%'],
     [providedSnapPoints]
@@ -62,8 +60,20 @@ const BazarBottomSheet = ({
       backdropComponent={renderBackdrop}
       onDismiss={() => onOpenChange(false)}
     >
-      <View className="flex-1 px-8 py-4">
-        {children}
+      <View className="flex-1 bg-white">
+        <BottomSheetScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{
+            paddingHorizontal: 24,
+            paddingTop: 12,
+            paddingBottom: 24
+          }}
+          showsVerticalScrollIndicator={false}
+        >
+          {children}
+        </BottomSheetScrollView>
+
+        {footer}
       </View>
     </BottomSheetModal>
   )
