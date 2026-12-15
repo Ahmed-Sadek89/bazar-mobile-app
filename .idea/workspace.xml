@@ -6,14 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="154c4223-a398-457d-b079-5e061275d82a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(protected-groups)/profile.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(protected-groups)/profile.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/home-screen/components/books.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/home-screen/components/books.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/home-screen/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/home-screen/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/cards/book-card/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/cards/book-card/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/context/book-context.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/context/book-context.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pnpm-lock.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-lock.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/seed-books.ts" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/seed-books.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

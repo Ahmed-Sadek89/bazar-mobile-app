@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { View, Text, Image } from 'react-native'
+import { View, Text } from 'react-native'
 import { Button } from '../../button'
+import BazarImage from '../../bazar-image'
 
 interface DiscountCardProps {
     bookId: string
@@ -42,15 +42,13 @@ const DiscountCard = ({
                     </Text>
                 </Button>
             </View>
-
-            <Image
-                className='h-full rounded-xl border-none'
-                source={{ uri: image }}
+            <BazarImage
+                sourceImage={image}
                 accessibilityLabel={title}
                 fadeDuration={300}
-                resizeMode='stretch'
-                width={150}
-                height={150}
+                style={{ width: 175, height: 175 }}
+                resizeMode="stretch"
+                className='h-full rounded-xl border-none'
             />
         </View>
     )
