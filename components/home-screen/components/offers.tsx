@@ -1,7 +1,9 @@
+import BookBottomSheet from '@/components/ui/bazar-bootom-sheet/books'
 import DiscountCard from '@/components/ui/cards/discount-card'
 import DiscountCardSkeleton from '@/components/ui/cards/discount-card/skeleton'
 import useBookContext from '@/hook/use-book-context'
 import useFetchArray from '@/hook/use-fetch-array'
+import { useState } from 'react'
 import { Text, View, useWindowDimensions } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 import {
@@ -10,6 +12,7 @@ import {
 } from 'react-native-reanimated-carousel'
 
 const Offers = () => {
+    const [openBottomSheet, setOpenBottomSheet] = useState<string | null>(null)
     const { width } = useWindowDimensions()
     const progress = useSharedValue(0)
 
@@ -40,10 +43,10 @@ const Offers = () => {
                         progress={progress}
                         renderItem={({ item }) => (
                             <DiscountCard
-                                bookId={item.$id}
                                 title="Special Offer"
                                 discount={item.discount}
                                 image={item.image_url}
+                                onPress={() => setOpenBottomSheet(item.$id)}
                             />
                         )}
                     />
@@ -71,6 +74,10 @@ const Offers = () => {
                     />
                 </View>
             )}
+            <BookBottomSheet
+                handleOpen={() => setOpenBottomSheet(null)}
+                openValue={openBottomSheet as string}
+            />
         </>
     )
 }

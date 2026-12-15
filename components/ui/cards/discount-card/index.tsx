@@ -3,14 +3,14 @@ import { Button } from '../../button'
 import BazarImage from '../../bazar-image'
 
 interface DiscountCardProps {
-    bookId: string
+    onPress: () => void
     title: string
     discount: number
     image: string
 }
 
 const DiscountCard = ({
-    bookId,
+    onPress,
     title,
     discount,
     image
@@ -35,7 +35,7 @@ const DiscountCard = ({
                     variant={"primary"}
                     size={"md"}
                     className='rounded-full'
-                    onPress={() => console.log(`open book details for id ${bookId}`)}
+                    onPress={onPress}
                 >
                     <Text className="body-14-Bold text-white">
                         Order Now

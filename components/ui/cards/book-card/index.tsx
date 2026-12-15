@@ -3,6 +3,7 @@ import { Text, Pressable, View } from 'react-native'
 import BazarImage from '../../bazar-image'
 
 interface IBookCard {
+    onPress: () => void,
     bookImage: string
     title: string
     price: number
@@ -10,6 +11,7 @@ interface IBookCard {
 }
 
 const BookCard = ({
+    onPress,
     bookImage,
     title,
     price,
@@ -21,11 +23,10 @@ const BookCard = ({
     const discountValue = hasDiscount
         ? (price - (price * discount / 100)).toFixed(2)
         : price
-
     return (
         <Pressable
             className="gap-y-1"
-            onPress={() => console.log('open book details')}
+            onPress={onPress}
         >
             <BazarImage
                 sourceImage={bookImage}

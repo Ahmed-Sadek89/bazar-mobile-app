@@ -1,35 +1,44 @@
-import { ReactNode, useCallback, useEffect, useMemo, useRef } from 'react';
-import { View } from 'react-native';
+import { ReactNode, useCallback, useEffect, useMemo, useRef } from 'react'
+import { View } from 'react-native'
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
   type BottomSheetBackdropProps,
-} from '@gorhom/bottom-sheet';
+} from '@gorhom/bottom-sheet'
 
-type AppBottomSheetProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  children: ReactNode;
-  snapPoints?: Array<number | string>;
-};
+interface BazarBottomSheetProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  children: ReactNode
+  snapPoints?: Array<number | string>
+}
 
-/** A controlled, reusable @gorhom bottom-sheet modal. */
-const AppBottomSheet = ({
+const BazarBottomSheet = ({
   open,
   onOpenChange,
   children,
-  snapPoints: providedSnapPoints,
-}: AppBottomSheetProps) => {
-  const sheetRef = useRef<BottomSheetModal>(null);
-  const snapPoints = useMemo(() => providedSnapPoints ?? ['75%'], [providedSnapPoints]);
+  snapPoints: providedSnapPoints
+}: BazarBottomSheetProps) => {
+  const sheetRef = useRef<BottomSheetModal>(null)
+  useEffect(() => {
+    if (open) {
+      sheetRef.current?.present()
+    } else {
+      sheetRef.current?.dismiss()
+    }
+  }, [open])
+  const snapPoints = useMemo(
+    () => providedSnapPoints ?? ['75%'],
+    [providedSnapPoints]
+  )
 
   useEffect(() => {
     if (open) {
-      sheetRef.current?.present();
+      sheetRef.current?.present()
     } else {
-      sheetRef.current?.dismiss();
+      sheetRef.current?.dismiss()
     }
-  }, [open]);
+  }, [open])
 
   const renderBackdrop = useCallback(
     (props: BottomSheetBackdropProps) => (
@@ -41,7 +50,7 @@ const AppBottomSheet = ({
       />
     ),
     []
-  );
+  )
 
   return (
     <BottomSheetModal
@@ -51,10 +60,13 @@ const AppBottomSheet = ({
       enableDynamicSizing={false}
       enablePanDownToClose
       backdropComponent={renderBackdrop}
-      onDismiss={() => onOpenChange(false)}>
-      <View className="flex-1">{children}</View>
+      onDismiss={() => onOpenChange(false)}
+    >
+      <View className="flex-1 px-8 py-4">
+        {children}
+      </View>
     </BottomSheetModal>
-  );
-};
+  )
+}
 
-export default AppBottomSheet;
+export default BazarBottomSheet
