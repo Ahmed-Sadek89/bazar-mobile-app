@@ -1,0 +1,75 @@
+
+import { databases } from '@/lib/appwrite'
+import { IRequestPayload, IResponsePayload } from '@/types'
+import React, { createContext } from 'react'
+import { Query } from 'react-native-appwrite'
+
+interface IBookContext {
+    getBooks: (payload: IRequestPayload) => Promise<IResponsePayload>
+}
+
+export const BookContext = createContext<IBookContext | null>(null)
+
+const DATABASE_ID = process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID!
+const BOOKS_COLLECTION_ID = process.env.EXPO_PUBLIC_APPWRITE_BOOKS_COLLECTION_ID!
+
+const PAGE_SIZE = 9
+
+const BookContextProvider = ({ children }: { children: React.ReactNode }) => {
+
+    const getBooks = async ({
+        search = "",
+        page = 1,
+        pageSize = PAGE_SIZE,
+        category_id = ""
+    }: IRequestPayload): Promise<IResponsePayload> => {
+
+        const searchValue = search.trim()
+
+        const queries = [
+            Query.orderDesc('$createdAt'),
+            Query.limit(pageSize),
+            Query.offset((page - 1) * pageSize),
+        ]
+
+        if (searchValue.length > 0) {
+            queries.push(Query.search('name', searchValue))
+        }
+
+        if (category_id.trim().length > 0) {
+            queries.push(Query.equal('category_book_id', category_id))
+        }
+
+        try {
+            const response = await databases.listDocuments(
+                DATABASE_ID,
+                BOOKS_COLLECTION_ID,
+                queries
+            )
+
+            return {
+                data: response.documents,
+                total: response.total,
+                page,
+                totalPages: Math.ceil(response.total / pageSize),
+            }
+
+        } catch (error) {
+            console.log({ error })
+
+            const errorPayload = error instanceof Error
+                ? error.message
+                : 'Failed to get books'
+
+            throw new Error(errorPayload)
+        }
+    }
+
+    return (
+        <BookContext.Provider value={{ getBooks }}>
+            {children}
+        </BookContext.Provider>
+    )
+}
+
+export default BookContextProvider

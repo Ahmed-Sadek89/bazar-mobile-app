@@ -1,6 +1,7 @@
+import HomeScreenWrapper from '@/components/home-screen'
 import BazarView from '@/components/layout/BazarView'
 import ProtectedHeader from '@/components/ui/shared/protected-header'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 const HomeScreen = () => {
     return (
@@ -11,18 +12,7 @@ const HomeScreen = () => {
                     centerTitle='Home'
                     showNotficationRight
                 />
-                <View>
-                    <Text>offers</Text>
-                </View>
-                <View>
-                    <Text>books</Text>
-                </View>
-                <View>
-                    <Text>vendors</Text>
-                </View>
-                <View>
-                    <Text>authors</Text>
-                </View>
+                <HomeScreenWrapper />
             </View>
         </BazarView>
     )
