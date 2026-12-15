@@ -1,3 +1,4 @@
+import ProtectedHeader from '@/components/ui/shared/protected-header'
 import AuthorContextProvider from '@/context/author-context'
 import BookContextProvider from '@/context/book-context'
 import LoggedUserContext from '@/context/logged-user-context'
@@ -7,6 +8,7 @@ import { Tabs } from 'expo-router'
 
 const ProtectedGroupLayout = () => {
     const cartCount = true ? 10 : undefined
+
     return (
         <LoggedUserContext>
             <VendorContextProvider>
@@ -14,10 +16,19 @@ const ProtectedGroupLayout = () => {
                     <BookContextProvider>
                         <Tabs
                             screenOptions={{
-                                headerShown: false,
                                 tabBarStyle: { backgroundColor: "#fff", paddingTop: 10, height: 90 },
                                 tabBarActiveTintColor: "#54408C",
                                 tabBarInactiveTintColor: "#A6A6A6",
+                                headerShown: true,
+                                header: ({ options }) => (
+                                    <ProtectedHeader
+                                        showSearchLeft={options.title === "Home"}
+                                        showBackLeft={options.title !== "Home"}
+                                        centerTitle={options.title ?? 'Bazar Book Store'}
+                                        showNotficationRight={options.title === "Home"}
+                                        showSearchRight={options.title !== "Home"}
+                                    />
+                                )
                             }}
                         >
                             <Tabs.Screen
@@ -78,10 +89,34 @@ const ProtectedGroupLayout = () => {
                                     )
                                 }}
                             />
-                            <Tabs.Screen name='vendors' options={{ href: null }} />
-                            <Tabs.Screen name='notfication' options={{ href: null }} />
-                            <Tabs.Screen name='authors' options={{ href: null }} />
-                            <Tabs.Screen name='authors/[id]' options={{ href: null }} />
+                            <Tabs.Screen
+                                name='vendors'
+                                options={{
+                                    href: null,
+                                    title: "Vendors"
+                                }}
+                            />
+                            <Tabs.Screen
+                                name='notfication'
+                                options={{
+                                    href: null,
+                                    title: "Nofication"
+                                }}
+                            />
+                            <Tabs.Screen
+                                name='authors'
+                                options={{
+                                    href: null,
+                                    title: "Authors"
+                                }}
+                            />
+                            <Tabs.Screen
+                                name='authors/[id]'
+                                options={{
+                                    href: null,
+                                    title: "Authors"
+                                }}
+                            />
                         </Tabs>
                     </BookContextProvider>
                 </AuthorContextProvider>

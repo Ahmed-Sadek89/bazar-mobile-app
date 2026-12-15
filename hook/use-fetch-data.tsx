@@ -36,7 +36,7 @@ const useFetchData = <T,>({
             try {
                 setError(null)
                 setLoading(true)
-                setResult(undefined)
+                // setResult(undefined)
 
                 const payload = await fetchFn({
                     search,

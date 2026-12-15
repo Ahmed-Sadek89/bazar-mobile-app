@@ -1,9 +1,9 @@
-import { View, Text } from 'react-native'
+import { Text } from 'react-native'
 import BazarView from '@/components/layout/BazarView'
 
 const Cart = () => {
     return (
-        <BazarView>
+        <BazarView extraTopPadding={0}>
             <Text>Cart</Text>
         </BazarView>
     )

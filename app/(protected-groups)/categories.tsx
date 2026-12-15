@@ -3,7 +3,7 @@ import BazarView from '@/components/layout/BazarView'
 
 const Categories = () => {
     return (
-        <BazarView>
+        <BazarView extraTopPadding={0}>
             <Text>Categories</Text>
         </BazarView>
     )

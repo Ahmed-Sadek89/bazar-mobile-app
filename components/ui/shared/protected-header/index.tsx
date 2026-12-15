@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native'
 import { Text as BazarText } from "@/components/ui/text";
 import { useRouter } from 'expo-router';
 import { Bell, ChevronLeft, Search } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface IProtectedHeader {
     showSearchLeft?: boolean,
@@ -23,9 +24,13 @@ const ProtectedHeader = ({
     subTitle = ""
 }: IProtectedHeader) => {
     const router = useRouter();
+    const insets = useSafeAreaInsets()
     const notificationCount = 5
+
     return (
-        <View className='bg-white gap-y-6 sticky top-0'>
+        <View
+            style={{ paddingTop: insets.top + 20 }}
+            className='bg-white border-b px-6 border-b-gray-100 gap-y-6 pb-5'>
             <View className='items-center justify-between w-full flex-row'>
                 {
                     showBackLeft &&

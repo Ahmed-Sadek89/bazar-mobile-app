@@ -4,7 +4,7 @@ import BazarView from '@/components/layout/BazarView'
 
 const Notfication = () => {
     return (
-        <BazarView>
+        <BazarView extraTopPadding={0}>
             <Text>Notfication</Text>
         </BazarView>
     )
