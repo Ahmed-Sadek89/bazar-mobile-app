@@ -7,11 +7,13 @@ import { IRequestPayload } from '@/types'
 interface IUseFetchDataOptions<T> {
     fetchFn: (payload: IRequestPayload) => Promise<T>
     pageSize?: number
+    enabled?: boolean
 }
 
 const useFetchData = <T,>({
     fetchFn,
     pageSize = 9,
+    enabled = true,
 }: IUseFetchDataOptions<T>) => {
     const params = useLocalSearchParams<{
         page?: string
@@ -30,14 +32,18 @@ const useFetchData = <T,>({
     const [error, setError] = useState<string | null>(null)
 
     useEffect(() => {
+        if (!enabled) {
+            setLoading(false)
+            return
+        }
+
         let isMounted = true
 
         const fetchData = async () => {
             try {
+                if (!enabled) return
                 setError(null)
                 setLoading(true)
-                // setResult(undefined)
-
                 const payload = await fetchFn({
                     search,
                     page,
@@ -70,7 +76,7 @@ const useFetchData = <T,>({
         return () => {
             isMounted = false
         }
-    }, [fetchFn, search, page, pageSize, category_id])
+    }, [fetchFn, search, page, pageSize, category_id, enabled])
 
     return {
         error,

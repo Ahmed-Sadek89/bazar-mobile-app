@@ -6,7 +6,7 @@ import { Models, Query } from 'react-native-appwrite'
 
 interface IBookContext {
     getBookById: (id: string) => Promise<Models.DefaultDocument>,
-    getBooks: (payload: IRequestPayload) => Promise<IResponsePayload>,
+    getBooks: (payload: IRequestPayload & { orderRandom?: boolean }) => Promise<IResponsePayload>,
     getTopBooksDiscounted: () => Promise<Models.DefaultDocument[]>
 }
 
@@ -23,15 +23,16 @@ const BookContextProvider = ({ children }: { children: React.ReactNode }) => {
         search = "",
         page = 1,
         pageSize = PAGE_SIZE,
-        category_id = ""
-    }: IRequestPayload): Promise<IResponsePayload> => {
+        category_id = "",
+        orderRandom = false
+    }: IRequestPayload & { orderRandom?: boolean }): Promise<IResponsePayload> => {
 
         const searchValue = search.trim()
 
         const queries = [
-            Query.orderDesc('$createdAt'),
             Query.limit(pageSize),
             Query.offset((page - 1) * pageSize),
+            orderRandom ? Query.orderRandom() : Query.orderDesc("$createdAt")
         ]
 
         if (searchValue.length > 0) {
