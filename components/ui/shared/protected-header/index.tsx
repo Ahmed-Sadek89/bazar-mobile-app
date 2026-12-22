@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native'
 import { Text as BazarText } from "@/components/ui/text";
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 import { Bell, ChevronLeft, Search } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,6 +24,7 @@ const ProtectedHeader = ({
     subTitle = ""
 }: IProtectedHeader) => {
     const router = useRouter();
+    const pathname = usePathname()
     const insets = useSafeAreaInsets()
     const notificationCount = 5
 
@@ -40,7 +41,7 @@ const ProtectedHeader = ({
                 }
                 {
                     showSearchLeft &&
-                    <Pressable onPress={() => console.log("open search drawer")}>
+                    <Pressable onPress={() => pathname !== "/search-screen" && router.push("/(protected-groups)/search-screen")}>
                         <Search />
                     </Pressable>
                 }
@@ -63,9 +64,12 @@ const ProtectedHeader = ({
                 }
                 {
                     showSearchRight &&
-                    <Pressable onPress={() => console.log("open search drawer")}>
+                    <Pressable
+                        onPress={() => pathname !== "/search-screen" && router.push("/(protected-groups)/search-screen")}
+                    >
                         <Search />
                     </Pressable>
+
                 }
             </View>
             {

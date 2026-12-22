@@ -4,10 +4,11 @@ import BookContextProvider from '@/context/book-context'
 import LoggedUserContext from '@/context/logged-user-context'
 import VendorContextProvider from '@/context/vendor-context'
 import { Ionicons } from '@expo/vector-icons'
-import { Tabs } from 'expo-router'
+import { Tabs, usePathname } from 'expo-router'
 
 const ProtectedGroupLayout = () => {
     const cartCount = true ? 10 : undefined
+    const pathname = usePathname();
 
     return (
         <LoggedUserContext>
@@ -16,7 +17,12 @@ const ProtectedGroupLayout = () => {
                     <BookContextProvider>
                         <Tabs
                             screenOptions={{
-                                tabBarStyle: { backgroundColor: "#fff", paddingTop: 10, height: 90 },
+                                tabBarStyle: {
+                                    backgroundColor: "#fff",
+                                    paddingTop: 10,
+                                    height: 90,
+                                    display: pathname === "/search-screen" ? "none" : "flex"
+                                },
                                 tabBarActiveTintColor: "#54408C",
                                 tabBarInactiveTintColor: "#A6A6A6",
                                 headerShown: true,
@@ -115,6 +121,13 @@ const ProtectedGroupLayout = () => {
                                 options={{
                                     href: null,
                                     title: "Authors"
+                                }}
+                            />
+                            <Tabs.Screen
+                                name='search-screen'
+                                options={{
+                                    href: null,
+                                    title: "Search"
                                 }}
                             />
                         </Tabs>

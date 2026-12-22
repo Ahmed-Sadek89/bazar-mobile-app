@@ -18,21 +18,22 @@ const AuthorCard = ({
     const router = useRouter()
     return (
         <Pressable
-            className='gap-y-3'
+            className='gap-y-3 items-center justify-center'
             onPress={() => router.push(`/(protected-groups)/authors/${authorId}` as any)}
         >
             <BazarImage
                 sourceImage={authorImage}
                 accessibilityLabel={title}
                 fadeDuration={300}
-                style={{ width: 102, height: 102 }}
+                width={102}
+                height={102}
                 resizeMode="stretch"
                 className='rounded-full overflow-hidden'
                 skeletonClasses='rounded-full'
             />
             <View>
-                <Text className='body-16-Medium text-gray-900'>{title}</Text>
-                <Text className='text-gray-500 body-14-Regular'>{category}</Text>
+                <Text className='body-16-Medium text-gray-900 text-center'>{title}</Text>
+                <Text className='text-gray-500 body-14-Regular text-center '>{category}</Text>
             </View>
         </Pressable>
     )
