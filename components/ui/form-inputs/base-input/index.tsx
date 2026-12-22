@@ -1,5 +1,4 @@
 import { View, KeyboardTypeOptions, TextInputProps } from 'react-native'
-import React from 'react'
 import { Input } from '../../input'
 import { Label } from '../../label'
 
@@ -9,8 +8,8 @@ interface IBaseInput extends Pick<TextInputProps, 'value' | 'onBlur' | 'onChange
     placeholder: string,
     keyboardType: KeyboardTypeOptions,
     editable?: boolean,
-
 }
+
 const BaseInput = ({
     label,
     id,

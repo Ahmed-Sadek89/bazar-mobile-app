@@ -24,7 +24,7 @@ const OnBoardingLayout = ({
     const router = useRouter();
 
     return (
-        <BazarView additionalContentStyle={{ height: "100%" }}>
+        <BazarView safe={false}>
             <View className=" items-start">
                 <Button
                     onPress={() => router.push(skipHref as any)}

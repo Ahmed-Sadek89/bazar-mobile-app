@@ -38,7 +38,7 @@ const PhoneForm = ({
     })
 
     return (
-        <BazarView additionalContentStyle={{ height: '100%' }}>
+        <BazarView safe={false}>
             <View className="w-full mt-10">
                 <Pressable onPress={returnMethon}>
                     <ArrowLeft size={30} />

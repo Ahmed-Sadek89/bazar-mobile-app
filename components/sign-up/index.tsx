@@ -10,7 +10,7 @@ import SignUpForm from './components/sign-up-form';
 const SignUpWrapper = () => {
 
   return (
-    <BazarView extraTopPadding={66}>
+    <BazarView safe={false}>
       <View className='gap-y-6'>
         <AuthTextContent
           title='Sign Up'

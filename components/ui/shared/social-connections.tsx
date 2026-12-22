@@ -22,26 +22,27 @@ export function SocialConnections({ role = "signin" }: { role?: "signin" | "sign
   ];
 
   return (
-    <View className="gap-4 flex-col w-full">
+    <View className="gap-y-4  ">
       {SOCIAL_CONNECTION_STRATEGIES.map((strategy) => {
         return (
-          <Button
-            key={strategy.type}
-            variant="secondary"
-            size="md"
-            className="sm:flex-1 rounded-full bg-transparent border border-gray-200"
-            onPress={() => {
-              // TODO: Authenticate with social provider and navigate to protected screen if successful
-            }}>
-            <Image
-              className={cn('size-4', strategy.useTint && Platform.select({ web: 'dark:invert' }))}
-              tintColor={Platform.select({
-                native: strategy.useTint ? (colorScheme === 'dark' ? 'white' : 'black') : undefined,
-              })}
-              source={strategy.source}
-            />
-            <Text className='body-16-Medium text-gray-900'>{strategy.text}</Text>
-          </Button>
+          <View key={strategy.type}>
+            <Button
+              variant="secondary"
+              size="md"
+              className="rounded-full bg-transparent border border-gray-200"
+              onPress={() => {
+                // TODO: Authenticate with social provider and navigate to protected screen if successful
+              }}>
+              <Image
+                className={cn('size-4', strategy.useTint && Platform.select({ web: 'dark:invert' }))}
+                tintColor={Platform.select({
+                  native: strategy.useTint ? (colorScheme === 'dark' ? 'white' : 'black') : undefined,
+                })}
+                source={strategy.source}
+              />
+              <Text className='body-16-Medium text-gray-900'>{strategy.text}</Text>
+            </Button>
+          </View>
         );
       })}
     </View>

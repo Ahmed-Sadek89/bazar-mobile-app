@@ -47,7 +47,7 @@ const SigninForm = () => {
         }
     };
     return (
-        <View className="gap-6 w-full">
+        <View className="gap-y-6 w-full">
             <Controller
                 control={control}
                 name="email"
@@ -86,11 +86,16 @@ const SigninForm = () => {
                     </View>
                 )}
             />
-            <Button
-                disabled={isSubmitting}
-                className="w-full rounded-full" size="lg" onPress={handleSubmit(onSubmit)}>
-                <BazarText>{isSubmitting ? "Loading..." : "Login"} </BazarText>
-            </Button>
+            <View>
+                <Button
+                    disabled={isSubmitting}
+                    className=" rounded-full"
+                    size="lg"
+                    onPress={handleSubmit(onSubmit)}
+                >
+                    <BazarText className='text-center'>{isSubmitting ? "Loading..." : "Login"} </BazarText>
+                </Button>
+            </View>
         </View>
     )
 }

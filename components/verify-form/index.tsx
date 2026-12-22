@@ -24,13 +24,7 @@ export default function VerifyFormWrapper({
 }: IVerifyFormWrapper) {
 
   return (
-    <BazarView
-      additionalContentStyle={{
-        height: "100%",
-        display: "flex",
-        alignItems: "flex-start"
-      }}
-    >
+    <BazarView safe={false}>
       <ArrowLeft size={30} onPress={returnMethon} />
       <View className='w-full flex-1 justify-center items-center'>
         <View className='items-center justify-center'>

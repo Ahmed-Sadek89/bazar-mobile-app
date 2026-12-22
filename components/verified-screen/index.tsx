@@ -16,11 +16,7 @@ const VerifiedScreen = ({
     routeAction
 }: IVerifiedScreen) => {
     return (
-        <BazarView
-            additionalContentStyle={{
-                flex: 1, alignItems: "center", justifyContent: "center"
-            }}
-        >
+        <BazarView safe={false}>
             <View className='gap-y-4 w-full'>
                 <View className='items-center w-full justify-center'>
                     <Image

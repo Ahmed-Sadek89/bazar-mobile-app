@@ -9,7 +9,7 @@ const AuthTextContent = ({
     description = ""
 }: IAuthTextContent) => {
     return (
-        <View className='gap-y-2'>
+        <View className='w-full'>
             <Text className="heading-h3 text-gray-900">{title}</Text>
             {
                 description &&
