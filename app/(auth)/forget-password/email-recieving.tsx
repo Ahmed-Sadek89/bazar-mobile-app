@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router'
 import EmailForm from '@/components/email-form'
 import { EmailValues } from '@/schema/email'
-import useAuthContext from '@/hook/use-auth-context'
+import useAuthContext from '@/hook/context-hooks/use-auth-context'
 import useToastShow from '@/hook/use-toast-show'
 
 const EmailRecieving = () => {

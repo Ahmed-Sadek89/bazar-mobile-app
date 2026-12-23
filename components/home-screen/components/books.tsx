@@ -3,7 +3,7 @@ import BookBottomSheet from '@/components/ui/bazar-bootom-sheet/books'
 import BookCard from '@/components/ui/cards/book-card'
 import BookCardSkeleton from '@/components/ui/cards/book-card/skeleton'
 import SectionHeader from '@/components/ui/shared/section-header'
-import useBookContext from '@/hook/use-book-context'
+import useBookContext from '@/hook/context-hooks/use-book-context'
 import useFetchData from '@/hook/use-fetch-data'
 import { IResponsePayload } from '@/types'
 import { useState } from 'react'
@@ -15,7 +15,10 @@ const Books = () => {
     const { result, loading, error } =
         useFetchData<IResponsePayload>({
             fetchFn: getBooks,
-            pageSize: 9,
+            params: {
+                page: 1,
+                pageSize: 9
+            }
         })
 
     const books = result?.data ?? []

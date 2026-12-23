@@ -4,6 +4,7 @@ import { View, Text } from 'react-native'
 
 interface ReviewProps {
     rating: number,
+    iconSize?: number,
     showTitle?: boolean,
     showNumber?: boolean
 }
@@ -11,7 +12,8 @@ interface ReviewProps {
 const Review = ({
     rating,
     showTitle = false,
-    showNumber = false
+    showNumber = false,
+    iconSize=20
 }: ReviewProps) => {
     const normalizedRating = Math.min(5, Math.max(0, rating || 0))
 
@@ -32,7 +34,7 @@ const Review = ({
                         return (
                             <View key={index}>
                                 <Star
-                                    size={20}
+                                    size={iconSize}
                                     color={fill === 1 ? '#F5BE00' : '#121212'}
                                     fill={fill === 1 ? '#F5BE00' : '#121212'}
                                 />

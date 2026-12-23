@@ -7,7 +7,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import ErrorText from '@/components/ui/form-inputs/error-text'
 import { newPasswordSchema, NewPasswordValues } from '@/schema/new-password'
-import useAuthContext from '@/hook/use-auth-context'
+import useAuthContext from '@/hook/context-hooks/use-auth-context'
 import useToastShow from '@/hook/use-toast-show'
 
 const NewPasswordForm = () => {

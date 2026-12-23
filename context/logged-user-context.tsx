@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router'
 import React from 'react'
-import useAuthContext from '../hook/use-auth-context'
+import useAuthContext from '../hook/context-hooks/use-auth-context'
 
 const LoggedUserContext = ({ children }: { children: React.ReactNode }) => {
     const { user, isLoading } = useAuthContext()

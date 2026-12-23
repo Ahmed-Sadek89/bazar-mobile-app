@@ -1,6 +1,6 @@
 import { Text } from 'react-native'
 import BazarView from '@/components/layout/BazarView'
-import useAuthContext from '@/hook/use-auth-context'
+import useAuthContext from '@/hook/context-hooks/use-auth-context'
 import { Button } from '@/components/ui/button'
 import { Text as BazarText } from "@/components/ui/text";
 

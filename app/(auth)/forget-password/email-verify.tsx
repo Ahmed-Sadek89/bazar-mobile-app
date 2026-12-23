@@ -1,5 +1,5 @@
 import VerifyFormWrapper from '@/components/verify-form'
-import useAuthContext from '@/hook/use-auth-context';
+import useAuthContext from '@/hook/context-hooks/use-auth-context';
 import { OTPFormValues } from '@/schema/otp';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 

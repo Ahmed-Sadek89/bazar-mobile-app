@@ -10,8 +10,6 @@ interface IProtectedHeader {
     showNotficationRight?: boolean,
     showSearchRight?: boolean,
     centerTitle: string,
-    secondTitle?: string,
-    subTitle?: string,
 }
 
 const ProtectedHeader = ({
@@ -20,8 +18,6 @@ const ProtectedHeader = ({
     showNotficationRight = false,
     showSearchRight = false,
     centerTitle,
-    secondTitle = "",
-    subTitle = ""
 }: IProtectedHeader) => {
     const router = useRouter();
     const pathname = usePathname()
@@ -31,7 +27,8 @@ const ProtectedHeader = ({
     return (
         <View
             style={{ paddingTop: insets.top + 20 }}
-            className='bg-white border-b px-6 border-b-gray-100 gap-y-6 pb-5'>
+            className='bg-white  px-6  gap-y-6 pb-5'
+        >
             <View className='items-center justify-between w-full flex-row'>
                 {
                     showBackLeft &&
@@ -72,13 +69,6 @@ const ProtectedHeader = ({
 
                 }
             </View>
-            {
-                secondTitle && subTitle &&
-                <View className='gap-y-1'>
-                    <BazarText className='body-16-Regular text-gray-500'>{subTitle}</BazarText>
-                    <BazarText className='heading-h4 text-primary-500'>{secondTitle}</BazarText>
-                </View>
-            }
         </View>
     )
 }

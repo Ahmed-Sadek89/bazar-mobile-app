@@ -4,7 +4,7 @@ import AuthorCardSkeleton from '@/components/ui/cards/author-card/skeleton'
 import VendorCardSkeleton from '@/components/ui/cards/book-card/skeleton'
 import VendorCard from '@/components/ui/cards/vendor-card'
 import SectionHeader from '@/components/ui/shared/section-header'
-import useAuthorContext from '@/hook/use-author-context'
+import useAuthorContext from '@/hook/context-hooks/use-author-context'
 import useFetchData from '@/hook/use-fetch-data'
 import { IResponsePayload } from '@/types'
 import { View, Text, FlatList } from 'react-native'
@@ -15,7 +15,10 @@ const Authors = () => {
     const { result, loading, error } =
         useFetchData<IResponsePayload>({
             fetchFn: getAuthors,
-            pageSize: 9,
+            params: {
+                page: 1,
+                pageSize: 9
+            }
         })
 
     const authors = result?.data ?? []
