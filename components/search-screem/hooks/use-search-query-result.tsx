@@ -18,7 +18,10 @@ const useSearchQueryResult = () => {
     const { result, loading, error } =
         useFetchData<IResponsePayload>({
             fetchFn: fetchFn,
-            pageSize: 9,
+            params: {
+                page: 1,
+                pageSize: 9
+            }
         })
     useEffect(() => {
         if (result) {

@@ -4,24 +4,7 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="154c4223-a398-457d-b079-5e061275d82a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(auth)/forget-password/email-recieving.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/forget-password/email-recieving.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(auth)/forget-password/email-verify.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/forget-password/email-verify.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(auth)/verify-email.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/verify-email.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(auth)/verify-phone.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(auth)/verify-phone.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/new-password/components/new-password-form.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/new-password/components/new-password-form.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/sign-in/components/sign-in-form.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sign-in/components/sign-in-form.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/sign-up/components/sign-up-form.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/sign-up/components/sign-up-form.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/shared/section-header.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/shared/section-header.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/context/guest-context.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/context/guest-context.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/context/logged-user-context.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/context/logged-user-context.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hook/use-auth-context.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hook/use-author-context.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hook/use-book-context.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hook/use-fetch-data.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/hook/use-fetch-data.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hook/use-vendor-context.tsx" beforeDir="false" />
-    </list>
+    <list default="true" id="154c4223-a398-457d-b079-5e061275d82a" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
