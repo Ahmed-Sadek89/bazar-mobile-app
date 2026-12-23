@@ -2,10 +2,11 @@
 import { databases } from '@/lib/appwrite'
 import { IRequestPayload, IResponsePayload } from '@/types'
 import React, { createContext } from 'react'
-import { Query } from 'react-native-appwrite'
+import { Models, Query } from 'react-native-appwrite'
 
 interface IAuthorContext {
-    getAuthors: (payload: IRequestPayload) => Promise<IResponsePayload>
+    getAuthors: (payload: IRequestPayload) => Promise<IResponsePayload>,
+    getAuthorById: (id: string) => Promise<Models.DefaultDocument>
 }
 
 export const AuthorContext = createContext<IAuthorContext | null>(null)
@@ -68,8 +69,33 @@ const AuthorContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
     }
 
+    const getAuthorById = async (id: string): Promise<Models.DefaultDocument> => {
+        try {
+            const response = await databases.getDocument(
+                DATABASE_ID,
+                AUTHORS_COLLECTION_ID,
+                id,
+                [
+                    Query.select([
+                        '*',
+                        'book_id.*',
+                        'category_author_id.*',
+                    ]),
+                ]
+            )
+
+            return response
+
+        } catch (error) {
+            const errorPayload = error instanceof Error
+                ? error.message
+                : 'Failed to get author'
+
+            throw new Error(errorPayload)
+        }
+    }
     return (
-        <AuthorContext.Provider value={{ getAuthors }}>
+        <AuthorContext.Provider value={{ getAuthors, getAuthorById }}>
             {children}
         </AuthorContext.Provider>
     )

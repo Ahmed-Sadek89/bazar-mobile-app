@@ -30,9 +30,9 @@ const VendorsWrapper = () => {
             {error && <Text>{error}</Text>}
 
             {loading && !result ? (
-                <View className="flex-row flex-wrap gap-4">
+                <View className="flex-row flex-wrap gap-10">
                     {Array.from({ length: 18 }).map((_, index) => (
-                        <View key={index} className="w-1/3 items-center">
+                        <View key={index} className="w-1/4 items-center">
                             <VendorCardSkeleton />
                         </View>
                     ))}

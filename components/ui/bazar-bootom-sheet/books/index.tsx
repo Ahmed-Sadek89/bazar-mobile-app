@@ -97,7 +97,7 @@ const BookBottomSheet = ({
                                 {result.about}
                             </Text>
                             <AuthorCardStretch
-                                authorId={result.author_id?.id}
+                                authorId={result.author_id?.$id}
                                 image={result.author_id?.image_url}
                                 title={result.author_id?.name}
                                 subtitle={result.author_id?.category_author_id?.name}

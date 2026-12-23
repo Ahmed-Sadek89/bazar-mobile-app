@@ -120,7 +120,7 @@ const ProtectedGroupLayout = () => {
                                 name='authors/[id]'
                                 options={{
                                     href: null,
-                                    title: "Authors"
+                                    title: "Author"
                                 }}
                             />
                             <Tabs.Screen
