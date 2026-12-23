@@ -15,7 +15,6 @@ const VendorCard = ({
 }: IVendorCard) => {
     return (
         <View className='gap-y-3'>
-
             <View className='rounded-xl bg-gray-50 size-[80px] flex items-center justify-center'>
                 <BazarImage
                     sourceImage={vendorImage}
