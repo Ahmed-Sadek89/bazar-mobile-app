@@ -1,7 +1,7 @@
 import { Skeleton } from '@/components/ui/skeleton'
 import { View } from 'react-native'
 
-const VendorCardSkeleton = () => {
+const BookCardSkeleton = () => {
     return (
         <View className="gap-y-2">
             {/* Book Image */}
@@ -17,4 +17,4 @@ const VendorCardSkeleton = () => {
     )
 }
 
-export default VendorCardSkeleton
+export default BookCardSkeleton

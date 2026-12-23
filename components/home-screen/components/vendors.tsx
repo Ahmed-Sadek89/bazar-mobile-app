@@ -1,11 +1,11 @@
 
-import VendorCardSkeleton from '@/components/ui/cards/book-card/skeleton'
 import VendorCard from '@/components/ui/cards/vendor-card'
 import SectionHeader from '@/components/ui/shared/section-header'
 import useFetchData from '@/hook/use-fetch-data'
 import useVendorContext from '@/hook/context-hooks/use-vendor-context'
 import { IResponsePayload } from '@/types'
 import { View, Text, FlatList } from 'react-native'
+import VendorCardSkeleton from '@/components/ui/cards/vendor-card/skeleton'
 
 const Vendors = () => {
     const { getVendors } = useVendorContext()

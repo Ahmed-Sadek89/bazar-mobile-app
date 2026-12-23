@@ -1,11 +1,14 @@
-import { View, Text } from 'react-native'
+import CategoriesWrapper from '@/components/categories'
 import BazarView from '@/components/layout/BazarView'
+import CategoryBookContextProvider from '@/context/category-books-context'
 
 const Categories = () => {
     return (
-        <BazarView extraTopPadding={0}>
-            <Text>Categories</Text>
-        </BazarView>
+        <CategoryBookContextProvider>
+            <BazarView >
+                <CategoriesWrapper />
+            </BazarView>
+        </CategoryBookContextProvider>
     )
 }
 
